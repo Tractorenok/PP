@@ -1,0 +1,12 @@
+@use "../abstracts/variables" as *;
+
+.field {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid $c-input-border;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: $c-text;
+  background: $c-white;
+}

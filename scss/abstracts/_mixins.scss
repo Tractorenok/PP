@@ -1,0 +1,19 @@
+// Миксины для адаптива. Брейкпоинты берутся по имени из $breakpoints:
+// @include media-down(md) { ... } — стили для экранов уже 768px.
+@use "sass:map";
+@use "variables" as *;
+
+// Экран уже брейкпоинта. Минус 0.02px нужен, чтобы ровно на 768px
+// не срабатывали одновременно media-down(md) и media-up(md).
+@mixin media-down($bp) {
+  @media (max-width: map.get($breakpoints, $bp) - 0.02px) {
+    @content;
+  }
+}
+
+// Экран от брейкпоинта и шире.
+@mixin media-up($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}

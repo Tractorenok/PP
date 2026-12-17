@@ -1,0 +1,26 @@
+// Базовые шрифты и цвета текста для всей страницы.
+// "as *" позволяет писать $c-text, а не variables.$c-text.
+@use "../abstracts/variables" as *;
+
+body {
+  font-family: $font-base;
+  font-size: 1rem; // 16px
+  line-height: 1.2;
+  color: $c-text;
+}
+
+h1,
+h2,
+h3 {
+  color: $c-heading;
+}
+
+h3 {
+  font-size: 2rem; // 32px
+  font-weight: 500;
+  line-height: 1.2; // 38.4px
+}
+
+a {
+  color: $c-link;
+}

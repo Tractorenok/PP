@@ -1,0 +1,29 @@
+// Общая раскладка: контейнер и секции.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Контейнер: на узких экранах на всю ширину с полями по бокам,
+// а начиная с каждого брейкпоинта — своя максимальная ширина по центру.
+.container {
+  width: 100%;
+  margin-inline: auto; // auto слева и справа ставит блок по центру
+  padding-inline: $gutter;
+
+  // Цикл по карте: $bp — имя (sm, md...), $width — ширина (540px, 720px...).
+  // Даёт 5 медиазапросов: от 576px ширина 540px, от 768px — 720px и т. д.
+  @each $bp, $width in $container-widths {
+    @include media-up($bp) {
+      max-width: $width;
+    }
+  }
+}
+.section {
+  padding-top: clamp(4rem, 5.6vw, 5rem);
+  padding-bottom: clamp(3.5rem, 5vw, 4.5rem);
+}
+.section__title {
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 5.2vw, 4.6875rem);
+  font-weight: 800;
+  line-height: 0.94;
+}

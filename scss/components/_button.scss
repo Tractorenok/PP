@@ -1,0 +1,17 @@
+@use "../abstracts/variables" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0.6rem 1.6rem;
+  border: none;
+  border-radius: 8px;
+  background: $c-red;
+  color: $c-white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}

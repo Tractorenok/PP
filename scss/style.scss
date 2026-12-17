@@ -1,0 +1,7 @@
+// Точка входа: только подключения, без своих стилей.
+// Порядок важен: сначала база, потом компоненты, потом секции.
+@use "base/reset";
+@use "base/typography";
+@use "base/layout";
+@use "components/button";
+@use "components/field";

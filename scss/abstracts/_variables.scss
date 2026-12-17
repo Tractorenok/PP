@@ -1,0 +1,43 @@
+// Дизайн-токены: замеры с оригинала (PLAN.md, раздел 3).
+// Файл ничего не выводит в CSS, только хранит значения.
+
+// Цвета
+$c-text: #202020;
+$c-heading: #0f2438;
+$c-muted: #46596a;
+$c-ink: #17324a;
+$c-red: #d92b2b;
+$c-red-cta: #ec3737;
+$c-link: #c62828;
+$c-input-border: #7590a3;
+$c-white: #fff;
+
+// Фоны секций
+$bg-yellow: linear-gradient(#ffd84f, #ffcb2e);
+$bg-blue: linear-gradient(#2068a3, #1a5587);
+$bg-light-blue: linear-gradient(#a9daf8, #cdeafc);
+$bg-sky: linear-gradient(#8ed8ff, #cdeeff);
+$bg-red: linear-gradient(#d92b2b, #c32222);
+
+// Шрифты
+$font-base: Arial, Helvetica, sans-serif;
+$font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+
+// Брейкпоинты и ширина контейнера на каждом из них
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+);
+
+$container-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px,
+);
+
+$gutter: 12px;
