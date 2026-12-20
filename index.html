@@ -6,31 +6,1178 @@
   <title>РостСайт — рекламное и маркетинговое агентство</title>
   <meta name="description" content="Сайты, SEO, реклама и продвижение бизнеса под ключ.">
 
-  <!-- Заранее открываем соединение с серверами шрифтов, чтобы шрифт пришёл быстрее -->
+  <!-- Шрифт -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Только начертание 800. display=swap: пока шрифт грузится, текст виден запасным шрифтом -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
 
+  <!-- Стили -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Временная тестовая страница этапа 1: проверяем токены и компоненты.
-       На этапе 2 здесь будет каркас всех секций. -->
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header__inner container">
+      <a class="header__logo" href="/" aria-label="РостСайт — на главную">РостСайт</a>
+
+      <!-- Бургер меню -->
+      <button class="header__burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span class="header__burger-line"></span>
+      </button>
+
+      <!-- Меню -->
+      <nav class="header__nav" id="main-nav" aria-label="Главное меню">
+        <ul class="menu">
+          <li class="menu__item">
+            <button class="menu__link" type="button" aria-expanded="false" aria-controls="submenu-services">Услуги</button>
+            <ul class="submenu" id="submenu-services">
+              <li><a class="submenu__link" href="#">IT-решения</a></li>
+              <li><a class="submenu__link" href="#">Продвижение</a></li>
+              <li><a class="submenu__link" href="#">Маркетинг</a></li>
+              <li><a class="submenu__link" href="#">Автоматизация</a></li>
+              <li><a class="submenu__link" href="#">Поддержка</a></li>
+            </ul>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#">SEO-аудит <span class="menu__badge">бейдж</span></a>
+          </li>
+          <li class="menu__item"><a class="menu__link" href="#">Кейсы</a></li>
+          <li class="menu__item"><a class="menu__link" href="#">Новости IT</a></li>
+          <li class="menu__item"><a class="menu__link" href="#">О нас</a></li>
+          <li class="menu__item"><a class="menu__link" href="#">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <button class="header__city" type="button">Москва</button>
+      <a class="header__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+      <button class="button button--header" type="button">Заказать звонок</button>
+    </div>
+  </header>
+
   <main>
-    <section class="section">
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <h1 class="hero__title">Рекламное и маркетинговое агентство в Москве</h1>
+          <p class="hero__slogan">Продадим даже слона!</p>
+          <p class="hero__text">Приводим клиентов в ваш бизнес: стратегия маркетинга, сайты, SEO-продвижение, контекстная реклама, SMM и PR одной командой.</p>
+
+          <!-- Форма заявки -->
+          <form class="hero__form" action="php/send.php" method="post">
+            <input type="hidden" name="form_name" value="hero">
+            <label class="hero__label" for="hero-product">Что вы продаёте?</label>
+            <input class="field" type="text" id="hero-product" name="product" placeholder="Например, кухни" required>
+            <label class="hero__label" for="hero-phone">Телефон</label>
+            <input class="field" type="tel" id="hero-phone" name="phone" required>
+            <button class="button" type="submit">Получить план рекламы</button>
+            <p class="hero__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
+          </form>
+        </div>
+
+        <div class="hero__game">
+          <p class="hero__sign">Продаётся слон</p>
+          <p class="hero__hint">Рекламы нет, покупателей тоже. Включите каналы</p>
+          <!-- Кнопки каналов -->
+          <ul class="hero__channels">
+            <li><button class="button button--channel" type="button">Сайт</button></li>
+            <li><button class="button button--channel" type="button">SEO</button></li>
+            <li><button class="button button--channel" type="button">Реклама</button></li>
+            <li><button class="button button--channel" type="button">Соцсети</button></li>
+            <li><button class="button button--channel" type="button">СМИ</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="services section">
       <div class="container">
-        <h1>Тест компонентов</h1>
-        <h2 class="section__title">Заголовок секции</h2>
-        <h3>Заголовок h3, Arial 500, 32px</h3>
-        <p>Основной текст: Arial 16px, цвет #202020. <a href="#">Ссылка</a></p>
+        <h2 class="section__title">Услуги рекламного агентства в Москве</h2>
+        <p class="section__subtitle">Разработка сайтов, продвижение, реклама и маркетинг. Выберите, чего не хватает вашему бизнесу.</p>
 
-        <button class="button" type="button">Получить план рекламы</button>
-        <a class="button" href="#">Кнопка-ссылка</a>
+        <div class="tabs">
+          <!-- Вкладки -->
+          <div class="tabs__list" role="tablist" aria-label="Направления услуг">
+            <button class="tabs__tab" type="button" role="tab" id="tab-it" aria-selected="true" aria-controls="panel-it">
+              <span class="tabs__tab-title">IT-решения</span>
+              <span class="tabs__tab-sub">Разработка</span>
+            </button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-promo" aria-selected="false" aria-controls="panel-promo" tabindex="-1">
+              <span class="tabs__tab-title">Продвижение</span>
+              <span class="tabs__tab-sub">Трафик и видимость</span>
+            </button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-marketing" aria-selected="false" aria-controls="panel-marketing" tabindex="-1">
+              <span class="tabs__tab-title">Маркетинг</span>
+              <span class="tabs__tab-sub">Стратегия и упаковка</span>
+            </button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-automation" aria-selected="false" aria-controls="panel-automation" tabindex="-1">
+              <span class="tabs__tab-title">Автоматизация</span>
+              <span class="tabs__tab-sub">Процессы и продажи</span>
+            </button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support" tabindex="-1">
+              <span class="tabs__tab-title">Поддержка</span>
+              <span class="tabs__tab-sub">Сопровождение и безопасность</span>
+            </button>
+            <button class="tabs__tab" type="button" role="tab" id="tab-knowledge" aria-selected="false" aria-controls="panel-knowledge" tabindex="-1">
+              <span class="tabs__tab-title">База знаний</span>
+              <span class="tabs__tab-sub">Блог о маркетинге</span>
+            </button>
+          </div>
 
-        <input class="field" type="tel" placeholder="Телефон" aria-label="Телефон">
+          <div class="tabs__panel" role="tabpanel" id="panel-it" aria-labelledby="tab-it">
+            <p class="services__intro">Место, куда приходит покупатель: сайт, приложение, игра или чат-бот.</p>
+            <ul class="services__grid">
+              <li><a class="service-card" href="#">Создание сайтов</a></li>
+              <li><a class="service-card" href="#">Мобильные приложения</a></li>
+              <li><a class="service-card" href="#">VR и AR</a></li>
+              <li><a class="service-card" href="#">Создание игр</a></li>
+              <li><a class="service-card" href="#">Чат-боты</a></li>
+            </ul>
+            <p class="services__soon"><b>Скоро на сайте:</b> Создание 2D и 3D видео, 3D-моделирование</p>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-promo" aria-labelledby="tab-promo" hidden>
+            <p class="services__intro">Чтобы вас находили в поиске, рекламе, соцсетях и ответах нейросетей.</p>
+            <ul class="services__grid">
+              <li><a class="service-card" href="#">SEO-продвижение</a></li>
+              <li><a class="service-card" href="#">Продвижение в нейросетях</a></li>
+              <li><a class="service-card" href="#">Контекстная реклама</a></li>
+              <li><a class="service-card" href="#">SMM и соцсети</a></li>
+            </ul>
+            <p class="services__soon"><b>Скоро на сайте:</b> Яндекс.Карты и 2GIS, Продвижение на Авито, Управление репутацией, Привлечение клиентов, PR-продвижение, Контент-маркетинг</p>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-marketing" aria-labelledby="tab-marketing" hidden>
+            <p class="services__intro">Что продаём, кому и какими словами. С этого начинается всё остальное.</p>
+            <ul class="services__grid">
+              <li><a class="service-card" href="#">Упаковка бизнеса</a></li>
+              <li><a class="service-card" href="#">Мозговой штурм</a></li>
+            </ul>
+            <p class="services__soon"><b>Скоро на сайте:</b> Маркетинговая стратегия, Конкурентный анализ, Маркетинговые исследования, Маркетинговый план, Позиционирование бренда, Найм директора по маркетингу, Найм маркетолога</p>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-automation" aria-labelledby="tab-automation" hidden>
+            <p class="services__intro">Чтобы ни одна заявка не потерялась между звонком и оплатой.</p>
+            <ul class="services__grid">
+              <li><a class="service-card" href="#">Внедрение Битрикс24</a></li>
+              <li><a class="service-card" href="#">Внедрение CRM</a></li>
+              <li><a class="service-card" href="#">Интеграция 1С</a></li>
+              <li><a class="service-card" href="#">Система управленческого учёта</a></li>
+              <li><a class="service-card" href="#">Оцифровка бизнеса на маркетплейсах</a></li>
+              <li><a class="service-card" href="#">Отдел продаж</a></li>
+              <li><a class="service-card" href="#">Реклама под ключ</a></li>
+              <li><a class="service-card" href="#">Обучение персонала</a></li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-support" aria-labelledby="tab-support" hidden>
+            <p class="services__intro">Сайт работает, обновляется и не нарушает закон, пока вы заняты продажами.</p>
+            <ul class="services__grid">
+              <li><a class="service-card" href="#">Внесение правок на сайт</a></li>
+              <li><a class="service-card" href="#">Белые списки</a></li>
+              <li><a class="service-card" href="#">Проверка на вирусы</a></li>
+              <li><a class="service-card" href="#">Соответствие 152-ФЗ</a></li>
+            </ul>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-knowledge" aria-labelledby="tab-knowledge" hidden>
+            <p class="services__intro">Делимся тем, что проверили на своих проектах.</p>
+            <ul class="services__grid">
+              <li><a class="service-card" href="#">Новости IT</a></li>
+              <li><a class="service-card" href="#">RosTube</a></li>
+              <li><a class="service-card" href="#">Авторы</a></li>
+              <li><a class="service-card" href="#">Реклама</a></li>
+              <li><a class="service-card" href="#">Тесты</a></li>
+            </ul>
+            <p class="services__soon"><b>Скоро на сайте:</b> Обучение</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 90% компаний -->
+    <section class="loss section">
+      <div class="container">
+        <h2 class="loss__title">
+          <span class="loss__percent">90%</span>
+          <span class="loss__title-text">компаний в Москве теряют миллионы рублей из-за плохого сайта и рекламы</span>
+        </h2>
+        <p class="loss__text">По статистике РОСТСАЙТ, они не знают, как получать много заявок из интернета. Их клиенты уходят к тем, кто знает.</p>
+        <a class="button" href="#">Проверить мой сайт</a>
+        <button class="button button--outline" type="button">Хочу в 10%</button>
+
+        <ul class="loss__stats">
+          <li class="loss__stat"><b>50%</b> даже не представляют возможностей интернет-рекламы</li>
+          <li class="loss__stat"><b>40%</b> думают, что имеют хороший сайт</li>
+          <li class="loss__stat"><b>10%</b> имеют хороший сайт и продвижение</li>
+        </ul>
+      </div>
+    </section>
+    <!-- Проекты -->
+    <section class="cases section">
+      <div class="container">
+        <h2 class="section__title">Наши проекты: от рекламы электромобиля до онлайн-сервисов</h2>
+        <p class="section__subtitle">Чем необычнее задача, тем интереснее работать.</p>
+
+        <ul class="cases__list">
+          <li class="cases__item">
+            <button class="cases__toggle" type="button" aria-expanded="true" aria-controls="case-car">Электромобиль</button>
+            <div class="cases__content" id="case-car">
+              <h3 class="cases__title">Электромобиль Лада Вольта</h3>
+              <p class="cases__text">Сделали всё: 3D-модель, рекламный ролик, сайт, продвижение, публикации в СМИ. Подняли интерес к бренду.</p>
+              <div class="cases__actions">
+                <a class="button" href="#">Смотреть кейс электромобиля</a>
+                <button class="button button--outline" type="button">Рекламный ролик</button>
+                <button class="button button--outline" type="button">Проект целиком</button>
+              </div>
+            </div>
+          </li>
+          <li class="cases__item">
+            <button class="cases__toggle" type="button" aria-expanded="false" aria-controls="case-plane">Самолёт</button>
+            <div class="cases__content" id="case-plane" hidden>
+              <h3 class="cases__title">Самолёт будущего</h3>
+              <p class="cases__text">Сделали всё: 3D-модель, рекламный ролик, сайт, продвижение, публикации в СМИ. Подняли интерес к бренду.</p>
+              <div class="cases__actions">
+                <a class="button" href="#">Смотреть кейс самолёта</a>
+                <button class="button button--outline" type="button">Смотреть ролик</button>
+              </div>
+            </div>
+          </li>
+          <li class="cases__item">
+            <button class="cases__toggle" type="button" aria-expanded="false" aria-controls="case-seo">SEO-аудит</button>
+            <div class="cases__content" id="case-seo" hidden>
+              <h3 class="cases__title">Сервис сео‑аудит.рф</h3>
+              <p class="cases__text">Проверяет сайт по 90 показателям: SEO, скорость, SSL и домен. Показывает ошибки и даёт план исправлений по шагам.</p>
+              <div class="cases__actions">
+                <a class="button" href="#">Открыть сайт</a>
+              </div>
+            </div>
+          </li>
+          <li class="cases__item">
+            <button class="cases__toggle" type="button" aria-expanded="false" aria-controls="case-docs">Документы</button>
+            <div class="cases__content" id="case-docs" hidden>
+              <h3 class="cases__title">Сервис образцы‑договоров.рф</h3>
+              <p class="cases__text">Больше 1600 шаблонов: договоры, заявления, акты. Заполняете поля в браузере и скачиваете готовый документ.</p>
+              <div class="cases__actions">
+                <a class="button" href="#">Открыть сайт</a>
+              </div>
+            </div>
+          </li>
+          <li class="cases__item">
+            <button class="cases__toggle" type="button" aria-expanded="false" aria-controls="case-school">ЕГЭ и ОГЭ</button>
+            <div class="cases__content" id="case-school" hidden>
+              <h3 class="cases__title">Онлайн-школа IMBA5</h3>
+              <p class="cases__text">Подготовка к ЕГЭ и ОГЭ: теория, тренажёр по каждому номеру, пробники и проверка ответов нейросетью.</p>
+              <div class="cases__actions">
+                <a class="button" href="#">Открыть сайт</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Процесс -->
+    <section class="process section">
+      <div class="container">
+        <h2 class="section__title">Процесс идеальной рекламной кампании</h2>
+        <p class="section__subtitle">Шесть шагов, каждый усиливает следующий.</p>
+
+        <ol class="process__steps">
+          <li class="process__step">
+            <h3 class="process__step-title">Заявка</h3>
+            <p class="process__step-text">Обсудим задачу и выберем время.</p>
+          </li>
+          <li class="process__step">
+            <h3 class="process__step-title">Мозговой штурм</h3>
+            <p class="process__step-text">За 3 часа всей командой найдём решения.</p>
+          </li>
+          <li class="process__step">
+            <h3 class="process__step-title">Сайт и брендинг</h3>
+            <p class="process__step-text">Готовим место, куда придут клиенты.</p>
+          </li>
+          <li class="process__step">
+            <h3 class="process__step-title">Продвижение</h3>
+            <p class="process__step-text">SEO, реклама и соцсети ведут покупателей.</p>
+          </li>
+          <li class="process__step">
+            <h3 class="process__step-title">СМИ</h3>
+            <p class="process__step-text">Статьи, публикации и GEO для нейросетей.</p>
+          </li>
+          <li class="process__step">
+            <h3 class="process__step-title">Автоматизация</h3>
+            <p class="process__step-text">CRM и чат-боты не теряют заявки.</p>
+          </li>
+        </ol>
+
+        <p class="process__boom">Взрыв продаж!</p>
+
+        <button class="button" type="button">Запустить мою кампанию</button>
+      </div>
+    </section>
+    <!-- Калькулятор -->
+    <section class="calc section">
+      <div class="container">
+        <h2 class="section__title">Сколько стоят сайт и продвижение</h2>
+        <p class="section__subtitle">Три шага, и вы знаете примерную цену. Телефон для этого не нужен.</p>
+
+        <ol class="calc__progress">
+          <li class="calc__progress-item" aria-current="step">Ваше дело</li>
+          <li class="calc__progress-item">Что нужно</li>
+          <li class="calc__progress-item">Цена</li>
+        </ol>
+
+        <form class="calc__form" action="php/send.php" method="post">
+          <input type="hidden" name="form_name" value="calc">
+
+          <!-- Шаг 1 -->
+          <fieldset class="calc__step">
+            <legend class="calc__question">Чем вы занимаетесь?</legend>
+            <div class="calc__options">
+              <label class="calc__option"><input type="radio" name="niche" value="Благотворительность"> Благотворительность</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Еда и напитки"> Еда и напитки</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Автосервис"> Автосервис</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Красота"> Красота</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Развлечения"> Развлечения</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Медицина"> Медицина</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Интернет-магазины"> Интернет-магазины</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Услуги"> Услуги</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Туризм"> Туризм</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Спецмагазины"> Спецмагазины</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Продукты"> Продукты</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Спорт"> Спорт</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Образование"> Образование</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Ремонт"> Ремонт</label>
+              <label class="calc__option"><input type="radio" name="niche" value="B2B-услуги"> B2B-услуги</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Производство"> Производство</label>
+            </div>
+            <label class="calc__label" for="calc-niche-other">Нет в списке? Напишите</label>
+            <input class="field" type="text" id="calc-niche-other" name="niche_other" placeholder="Например, аренда спецтехники">
+            <button class="button" type="button">Дальше</button>
+          </fieldset>
+
+          <!-- Шаг 2 -->
+          <fieldset class="calc__step" hidden>
+            <legend class="calc__question">Что улучшить, а что сделать с нуля?</legend>
+            <fieldset class="calc__group">
+              <legend class="calc__group-title">Сайт</legend>
+              <label><input type="radio" name="site" value="no" checked> Нет</label>
+              <label><input type="radio" name="site" value="improve"> Улучшить</label>
+              <label><input type="radio" name="site" value="new"> Сделать</label>
+            </fieldset>
+            <fieldset class="calc__group">
+              <legend class="calc__group-title">Бренд</legend>
+              <label><input type="radio" name="brand" value="no" checked> Нет</label>
+              <label><input type="radio" name="brand" value="improve"> Улучшить</label>
+              <label><input type="radio" name="brand" value="new"> Сделать</label>
+            </fieldset>
+            <fieldset class="calc__group">
+              <legend class="calc__group-title">SEO</legend>
+              <label><input type="radio" name="seo" value="no" checked> Нет</label>
+              <label><input type="radio" name="seo" value="improve"> Улучшить</label>
+              <label><input type="radio" name="seo" value="new"> Сделать</label>
+            </fieldset>
+            <fieldset class="calc__group">
+              <legend class="calc__group-title">Контекстная реклама</legend>
+              <label><input type="radio" name="context" value="no" checked> Нет</label>
+              <label><input type="radio" name="context" value="improve"> Улучшить</label>
+              <label><input type="radio" name="context" value="new"> Сделать</label>
+            </fieldset>
+            <fieldset class="calc__group">
+              <legend class="calc__group-title">Соцсети</legend>
+              <label><input type="radio" name="social" value="no" checked> Нет</label>
+              <label><input type="radio" name="social" value="improve"> Улучшить</label>
+              <label><input type="radio" name="social" value="new"> Сделать</label>
+            </fieldset>
+            <fieldset class="calc__group">
+              <legend class="calc__group-title">CRM и заявки</legend>
+              <label><input type="radio" name="crm" value="no" checked> Нет</label>
+              <label><input type="radio" name="crm" value="improve"> Улучшить</label>
+              <label><input type="radio" name="crm" value="new"> Сделать</label>
+            </fieldset>
+            <p class="calc__hint">Переключите светофор там, где нужна помощь.</p>
+            <button class="button" type="button">Показать цену</button>
+          </fieldset>
+
+          <!-- Шаг 3 -->
+          <fieldset class="calc__step" hidden>
+            <legend class="calc__question">Примерная цена для вас</legend>
+            <p class="calc__price">от <output class="calc__price-value" name="price">0</output> ₽</p>
+            <label class="calc__label" for="calc-name">Имя</label>
+            <input class="field" type="text" id="calc-name" name="name" required>
+            <label class="calc__label" for="calc-phone">Телефон</label>
+            <input class="field" type="tel" id="calc-phone" name="phone" required>
+            <button class="button" type="submit">Получить точную смету</button>
+            <p class="calc__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
+            <p class="calc__note">Цена предварительная, точную назовём после разговора. Рекламный бюджет оплачивается отдельно.</p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+    <!-- А мы нормальные -->
+    <section class="fair section">
+      <div class="fair__inner container">
+        <div class="fair__card">
+          <h2 class="fair__title">
+            Конкуренты в Москве избалованные и просят много денег.
+            <span class="fair__title-accent">А мы нормальные!</span>
+          </h2>
+          <p class="fair__text">Росли в нищете и страданиях, поэтому у нас недорого.</p>
+          <p class="fair__text"><b>За каждый рубль отработаем как надо!</b></p>
+
+          <button class="fair__coin-button" type="button">Дать рубль!</button>
+          <button class="button button--outline" type="button">Обсудить проект</button>
+
+          <p class="fair__status" aria-live="polite">Жмите быстро до «Как надо!»</p>
+
+          <button class="fair__music" type="button" aria-label="Музыка" aria-pressed="false"></button>
+        </div>
+
+        <!-- Персонажи и силомер -->
+        <div class="fair__scene">
+          <p class="fair__bubble fair__bubble--rivals">За рубль?! Тьфу!</p>
+          <p class="fair__bubble fair__bubble--us">Спасибо! Беру сайт!</p>
+
+          <ol class="fair__meter">
+            <li>Сайт</li>
+            <li>Реклама</li>
+            <li>Заявки</li>
+            <li>Как надо!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- СМИ -->
+    <section class="media section">
+      <div class="container">
+        <h2 class="section__title">Нам доверяют федеральные СМИ</h2>
+        <p class="section__subtitle">Владимир Кривов продвинул и разработал более 600 сайтов, а телеканалы зовут его комментировать интернет-маркетинг.</p>
+        <p class="media__count"><b>72</b> интервью на федеральных каналах</p>
+
+        <ul class="media__videos">
+          <li>
+            <button class="video-card video-card--big" type="button">
+              <span class="video-card__channel">1 канал</span>
+              <span class="video-card__title">Покупки в приложении: цепная реакция</span>
+            </button>
+          </li>
+          <li>
+            <button class="video-card" type="button">
+              <span class="video-card__channel">1 канал</span>
+              <span class="video-card__title">Промокоды: кому выгодно</span>
+            </button>
+          </li>
+          <li>
+            <button class="video-card" type="button">
+              <span class="video-card__channel">1 канал</span>
+              <span class="video-card__title">Общение в мессенджерах</span>
+            </button>
+          </li>
+          <li>
+            <button class="video-card" type="button">
+              <span class="video-card__channel">1 канал</span>
+              <span class="video-card__title">Почему фермерские продукты такие дорогие</span>
+            </button>
+          </li>
+        </ul>
+
+        <ul class="media__channels">
+          <li>1 канал</li>
+          <li>Россия 1 / Россия 24</li>
+          <li>НТВ</li>
+          <li>Рен ТВ</li>
+          <li>Москва 24</li>
+          <li>Губерния</li>
+          <li>Тольятти 24</li>
+        </ul>
+
+        <a class="button button--outline" href="#">Смотреть все</a>
+        <button class="button" type="button">Хотите так же?</button>
+      </div>
+    </section>
+    <!-- Портфолио -->
+    <section class="portfolio section">
+      <div class="container">
+        <h2 class="portfolio__title">
+          Портфолио: более <b class="portfolio__big">600</b> сайтов для бизнеса
+        </h2>
+        <a class="button" href="#">Смотреть всё портфолио</a>
+
+        <ul class="portfolio__stats">
+          <li class="portfolio__stat"><b>4</b> проекта закрываем каждую неделю</li>
+          <li class="portfolio__stat"><b>16 лет</b> делаем и продвигаем сайты</li>
+          <li class="portfolio__stat"><b>2 882</b> запроса наших клиентов в топ-10 Яндекса, по замерам в кейсах</li>
+          <li class="portfolio__stat"><b>196</b> работ на этой стене, нажмите на любую</li>
+        </ul>
+      </div>
+
+      <!-- Бегущая лента -->
+      <div class="portfolio__marquee">
+        <ul class="portfolio__track">
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">×7,4</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">astksewka.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">×7,2</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">xplaw.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">0 → 96</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">sklon-samara.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">0 → 81</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">musorovoz.spb.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">7 → 1 257</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">goodbrand63.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">×2,8</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">laser-format.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">×2,8</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">zubki63.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">×2,4</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">vitastom-rzn.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">3 → 31</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">deti-medicina.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">129 из 129</b>
+                <span class="result-card__text">запросов в топ-10 Яндекса</span>
+                <span class="result-card__site">f-outdoor.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">119 из 119</b>
+                <span class="result-card__text">запросов в топ-10 Яндекса</span>
+                <span class="result-card__site">do-master.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">7 → 48</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">electrocentr.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">27 → 185</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">a2-epigraf.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">8 → 41</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">panorama-park63.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">6 → 24</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">upak-mf71.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#">
+                <b class="result-card__number">103 → 292</b>
+                <span class="result-card__text">ключевых запросов в топ-30 Яндекса</span>
+                <span class="result-card__site">oblako63.ru</span>
+              </a>
+            </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Мозговой штурм -->
+    <section class="storm section">
+      <div class="container">
+        <h2 class="section__title">Основа нашей работы – мозговой штурм</h2>
+        <p class="section__subtitle">Собираем команду экспертов и за 3 часа находим решения, которые двигают ваш бизнес вперёд.</p>
+        <p class="storm__price"><b>3 часа</b> от 39 000 ₽</p>
+
+        <ol class="storm__steps">
+          <li class="storm__step">
+            <h3 class="storm__step-title">Оставляете заявку</h3>
+            <p class="storm__step-text">Заполняете короткую форму или звоните – обсуждаем задачу и согласуем удобное время.</p>
+          </li>
+          <li class="storm__step">
+            <h3 class="storm__step-title">Собираем команду</h3>
+            <p class="storm__step-text">Под вашу задачу подбираем маркетологов, дизайнеров и IT-специалистов РОСТСАЙТ.</p>
+          </li>
+          <li class="storm__step">
+            <h3 class="storm__step-title">Приветствие и постановка задачи</h3>
+            <p class="storm__step-text">Знакомимся, погружаемся в ваш бизнес и вместе чётко формулируем цель штурма.</p>
+          </li>
+          <li class="storm__step">
+            <h3 class="storm__step-title">Задаём вопросы</h3>
+            <p class="storm__step-text">Разбираем продукт, клиентов и конкурентов – десятки вопросов, чтобы увидеть точки роста.</p>
+          </li>
+          <li class="storm__step">
+            <h3 class="storm__step-title">Находим решение</h3>
+            <p class="storm__step-text">Генерируем идеи всей командой и отбираем те, что реально сработают на прибыль.</p>
+          </li>
+          <li class="storm__step">
+            <h3 class="storm__step-title">Готовим mind-карту идей</h3>
+            <p class="storm__step-text">Оформляем все решения в наглядную mind-карту – забираете её и вешаете у себя в офисе.</p>
+          </li>
+        </ol>
+
+        <button class="button" type="button">Провести мозговой штурм</button>
+        <a class="storm__more" href="#">Подробнее о мозговом штурме</a>
+        <p class="storm__place">Проводим офлайн, онлайн или в башне «Федерация», Москва-Сити</p>
+        <!-- Формула УАУ-эффекта -->
+        <div class="storm__formula">
+          <h3 class="storm__formula-title">Формула УАУ-эффекта от Владимира Кривова</h3>
+          <ul class="storm__rules">
+            <li><b>Правило Парето</b> 20% клиентов приносят 80% дохода. Находим их и фокусируем силы именно на них.</li>
+            <li><b>Больше рекламных каналов</b> Задействуем всё: сайт, соцсети, контекст и наружную рекламу.</li>
+            <li><b>Дайте больше ожидаемого</b> Внимательно слушаем, вникаем в задачу и делаем чуть больше обещанного.</li>
+            <li><b>Оставьте позитивные эмоции</b> Дарим приятные мелочи: бонус, подарок от партнёров или чашку кофе.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- 20% источников -->
+    <section class="pareto section">
+      <div class="container">
+        <h2 class="pareto__title">20% рекламных источников дают 80% дохода</h2>
+        <p class="pareto__text">Найдём эти каналы и прокачаем именно их.</p>
+        <button class="button" type="button">Найти мои 20%</button>
+      </div>
+    </section>
+    <!-- Награды -->
+    <section class="awards section">
+      <div class="container">
+        <h2 class="section__title">Награды и премии агентства, которому доверяют в Москве</h2>
+        <ul class="awards__list">
+          <li class="awards__item">
+            <h3 class="awards__title">Маркетолог года</h3>
+            <p class="awards__text">Обошли 456 веб-студий по рейтингу отзывов: Владимир Кривов победил в номинации «Маркетолог года 2022» журнала PERSONO.</p>
+          </li>
+          <li class="awards__item">
+            <h3 class="awards__title">Сайт на вес золота</h3>
+            <p class="awards__text">Разработали более 600 сайтов и получили за это премию.</p>
+          </li>
+          <li class="awards__item">
+            <h3 class="awards__title">Медицинский маркетинг</h3>
+            <p class="awards__text">Продвинули более 30 клиник в топ и получили премию «Признание 2022».</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Игра -->
+    <section class="channel-game section">
+      <div class="container">
+        <h2 class="section__title">Какая реклама приведёт вашего клиента?</h2>
+        <p class="section__subtitle">Покупатели ищут по-разному, поэтому рекламных каналов нужно несколько. Проверьте себя в игре.</p>
+
+        <!-- Экран: старт -->
+        <div class="channel-game__start">
+          <p class="channel-game__lead"><b>Шесть покупателей, шесть каналов рекламы</b></p>
+          <p class="channel-game__rules">Покупатель скажет, как он ищет. Нажмите внизу канал, который его приведёт. На ответ 12 секунд.</p>
+          <button class="button" type="button">Начать игру</button>
+        </div>
+
+        <!-- Экран: игра -->
+        <div class="channel-game__play" hidden>
+          <p class="channel-game__score" aria-live="polite">Верных ответов: <b>0</b></p>
+          <p class="channel-game__timer">Осталось секунд: <b>12</b></p>
+          <p class="channel-game__question" aria-live="polite"></p>
+
+          <ul class="channel-game__answers">
+            <li><button class="channel-game__answer" type="button">SEO</button></li>
+            <li><button class="channel-game__answer" type="button">Контекст</button></li>
+            <li><button class="channel-game__answer" type="button">Карты</button></li>
+            <li><button class="channel-game__answer" type="button">Соцсети</button></li>
+            <li><button class="channel-game__answer" type="button">СМИ</button></li>
+            <li><button class="channel-game__answer" type="button">Новый сайт</button></li>
+          </ul>
+        </div>
+
+        <!-- Экран: результат -->
+        <div class="channel-game__result" hidden>
+          <p class="channel-game__result-text"></p>
+          <a class="button" href="#">Подобрать каналы для меня</a>
+        </div>
+      </div>
+    </section>
+    <!-- Слово основателя -->
+    <section class="founder section">
+      <div class="container">
+        <h2 class="section__title">Словода д основателя</h2>
+
+        <div class="founder__call">
+          <p class="founder__name"><b>Владимир Кривов</b></p>
+          <button class="button" type="button">Ответить на звонок</button>
+        </div>
+
+        <div class="founder__letter">
+          <p class="founder__greeting">Дорогой клиент! Почему именно мы заслуживаем вашего доверия?</p>
+          <p class="founder__text">Текст письма — перенести с оригинала.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 2027 -->
+    <section class="run section">
+      <div class="container">
+        <h2 class="run__title">2027 – все закрываются! Кризис! Нужно бежать!</h2>
+        <p class="run__text">Решим любую задачу за самые сжатые сроки!</p>
+        <button class="button" type="button">Побежали</button>
+      </div>
+    </section>
+    <!-- Команда -->
+    <section class="team section">
+      <div class="container">
+        <h2 class="section__title">Команда рекламного агентства</h2>
+
+        <div class="team__person" role="tabpanel" id="team-panel" aria-labelledby="team-tab-1">
+          <blockquote class="team__quote">
+            <p>Цитата — перенести с оригинала.</p>
+          </blockquote>
+          <p class="team__name"><b>Владимир Кривов</b></p>
+          <p class="team__role">Должность — перенести с оригинала.</p>
+          <a class="team__all" href="#">Познакомиться со всеми</a>
+        </div>
+
+        <!-- Аватары -->
+        <div class="team__avatars" role="tablist" aria-label="Сотрудники">
+            <button class="team__avatar" type="button" role="tab" id="team-tab-1" aria-selected="true" aria-controls="team-panel">Владимир Кривов</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-2" aria-selected="false" aria-controls="team-panel" tabindex="-1">Александр Кривов</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-3" aria-selected="false" aria-controls="team-panel" tabindex="-1">Екатерина Кривова</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-4" aria-selected="false" aria-controls="team-panel" tabindex="-1">Василий Шакин</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-5" aria-selected="false" aria-controls="team-panel" tabindex="-1">Маргарита Тихонова</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-6" aria-selected="false" aria-controls="team-panel" tabindex="-1">Екатерина Басакина</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-7" aria-selected="false" aria-controls="team-panel" tabindex="-1">Вероника Бритовская</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-8" aria-selected="false" aria-controls="team-panel" tabindex="-1">Владислав Иванов</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-9" aria-selected="false" aria-controls="team-panel" tabindex="-1">Алексей Лялин</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-10" aria-selected="false" aria-controls="team-panel" tabindex="-1">Артем Крайнов</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-11" aria-selected="false" aria-controls="team-panel" tabindex="-1">Аркадий Середа</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-12" aria-selected="false" aria-controls="team-panel" tabindex="-1">Анатолий Волошинский</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-13" aria-selected="false" aria-controls="team-panel" tabindex="-1">Владислав Аниченков</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-14" aria-selected="false" aria-controls="team-panel" tabindex="-1">Алина Самарина</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-15" aria-selected="false" aria-controls="team-panel" tabindex="-1">Анна Гордова</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-16" aria-selected="false" aria-controls="team-panel" tabindex="-1">Альбина Янгуразова</button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-17" aria-selected="false" aria-controls="team-panel" tabindex="-1">Елена Локтионова</button>
+        </div>
+      </div>
+    </section>
+    <!-- С 2010 года -->
+    <section class="since section">
+      <div class="container">
+        <h2 class="since__title">
+          <span class="since__title-top">Рекламное агентство</span>
+          <span class="since__title-big">с 2010 года</span>
+        </h2>
+        <p class="since__text">Сайты, SEO, контекстную рекламу, SMM и PR делает одна команда. О маркетинге нас расспрашивают федеральные каналы, а книгу основателя издал «ЭКСМО».</p>
+        <button class="button" type="button">Обсудить проект</button>
+        <ul class="since__stats">
+          <li class="since__stat">
+            <span class="since__number">600+</span>
+            <span class="since__label">сайтов разработали и продвинули</span>
+          </li>
+          <li class="since__stat">
+            <span class="since__number">150+</span>
+            <span class="since__label">клиентов доверили нам маркетинг</span>
+          </li>
+          <li class="since__stat">
+            <span class="since__number">72</span>
+            <span class="since__label">интервью на федеральных каналах</span>
+          </li>
+          <li class="since__stat">
+            <span class="since__number">456</span>
+            <span class="since__label">веб-студий обошли в премии «Маркетолог года 2022»</span>
+          </li>
+          <li class="since__stat">
+            <span class="since__number">30+</span>
+            <span class="since__label">клиник вывели в топ поиска</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Отзывы -->
+    <section class="reviews section">
+      <div class="container">
+        <h2 class="section__title">Что говорят клиенты</h2>
+        <p class="reviews__rating"><b>4,6</b> из 5 на Яндекс.Картах</p>
+        <a class="reviews__all" href="#">Все отзывы на Яндекс.Картах</a>
+
+        <ul class="reviews__list">
+          <li class="reviews__item">
+            <p class="reviews__text">Текст отзыва — перенести с оригинала.</p>
+            <p class="reviews__author">Клиент 1</p>
+            <time class="reviews__date" datetime="2025-09-07">7 сентября 2025</time>
+            <p class="reviews__stars">Оценка 5 из 5</p>
+          </li>
+          <li class="reviews__item">
+            <p class="reviews__text">Текст отзыва — перенести с оригинала.</p>
+            <p class="reviews__author">Клиент 2</p>
+            <time class="reviews__date" datetime="2025-02-24">24 февраля 2025</time>
+            <p class="reviews__stars">Оценка 5 из 5</p>
+          </li>
+          <li class="reviews__item">
+            <p class="reviews__text">Текст отзыва — перенести с оригинала.</p>
+            <p class="reviews__author">Клиент 3</p>
+            <time class="reviews__date" datetime="2024-12-15">15 декабря 2024</time>
+            <p class="reviews__stars">Оценка 5 из 5</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Колесо скидок -->
+    <section class="wheel section">
+      <div class="wheel__inner container">
+        <div class="wheel__disk">
+          <button class="wheel__spin" type="button">Крутить</button>
+        </div>
+
+        <div class="wheel__content">
+          <h2 class="section__title">Делаем колесо скидок</h2>
+          <p class="wheel__text">Испытайте удачу и получите возможность выиграть разработку сайта в подарок.</p>
+
+          <form class="wheel__form" action="php/send.php" method="post">
+            <input type="hidden" name="form_name" value="wheel">
+            <input type="hidden" name="prize" value="">
+
+            <label class="wheel__label" for="wheel-site">Адрес сайта</label>
+            <input class="field" type="text" id="wheel-site" name="site" placeholder="mysite.ru" inputmode="url">
+            <label class="wheel__label" for="wheel-phone">Телефон</label>
+            <input class="field" type="tel" id="wheel-phone" name="phone" required>
+            <button class="button" type="submit">Крутить колесо</button>
+            <p class="wheel__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
+          </form>
+
+          <p class="wheel__result" hidden>Мы перезвоним вам и расскажем, как его получить.</p>
+
+          <!-- Призы -->
+          <details class="wheel__prizes">
+            <summary>Что можно выиграть</summary>
+            <ul>
+              <li>Бесплатный сайт</li>
+              <li>SEO-аудит сайта</li>
+              <li>Месяц продвижения в подарок</li>
+              <li>Скидка 55% на любую услугу</li>
+              <li>10 часов работы программиста</li>
+              <li>Мозговой штурм</li>
+              <li>Часовая консультация Владимира Кривова</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- RosTube -->
+    <section class="tube section">
+      <div class="container">
+        <h2 class="section__title">Смотрите нас на RosTube</h2>
+        <p class="section__subtitle">Разбираем бренды, рекламу и деньги. Посмотрите и поставьте оценку – нам важно ваше мнение.</p>
+        <p class="tube__views"><b>1 000 000+</b> просмотров набирают наши ролики на YouTube</p>
+
+        <ul class="tube__list">
+          <li><button class="tube__video" type="button">ЕГЭ как рынок: кто зарабатывает на главном школьном экзамене</button></li>
+          <li><button class="tube__video" type="button">Баста и его бизнес: что на самом деле продаёт известное имя</button></li>
+          <li><button class="tube__video" type="button">Кино и рождаемость: что экран меняет в семье, а что нет</button></li>
+          
+        </ul>
+        
+
+        <a class="button button--outline" href="#">Все видео</a>
+      </div>
+    </section>
+    <!-- Книга -->
+    <section class="book section">
+      <div class="book__inner container">
+        <div class="book__content">
+          <h2 class="section__title">Книга «Красная кнопка для сайта»</h2>
+          <p class="book__text">Автор – Владимир Кривов, издательство «ЭКСМО». В книге 48 чётких инструментов по интернет-маркетингу: никакой воды, только подробные инструкции.</p>
+
+          <p class="book__listen">Послушайте отрывок. Читает Александр Клюквин, голос «Россия-1»</p>
+          <audio class="book__audio" controls preload="none"></audio>
+
+          <a class="button" href="#">Купить книгу</a>
+          <p class="book__gift">Каждый клиент из Москвы получает книгу в подарок</p>
+        </div>
+      </div>
+    </section>
+    <!-- Форумы -->
+    <section class="forum section">
+      <div class="container">
+        <h2 class="section__title">Проводим бизнес‑форумы «Красная кнопка»</h2>
+        <p class="forum__text">Место встречи с наставниками и единомышленниками. Съедутся бизнесмены региона, чтобы стать вашими клиентами.</p>
+
+
+        <a class="forum__article" href="#">
+          <b class="forum__article-title">В России нет маркетинга</b>
+          <span class="forum__article-text">Автор – основатель агентства Владимир Кривов. Эта и другие статьи – в нашем блоге.</span>
+        </a>
+      </div>
+    </section>
+    <!-- Тендер -->
+    <section class="tender section">
+      <div class="tender__inner container">
+        <div class="tender__content">
+          <h2 class="section__title">Вы разыгрываете тендер?</h2>
+          <p class="tender__text">Подготовим к тендеру: составим техническое задание, которое работает на вас.</p>
+          <p class="tender__text">Опишем требования так, чтобы к участию подключились только компетентные подрядчики, а случайные и слабые отсеялись сами. Чёткое техническое задание задаёт правила игры, экономит бюджет и время – и заметно повышает шансы, что тендер завершится в вашу пользу.</p>
+          <button class="button" type="button">Оставить заявку</button>
+        </div>
+
+        <!-- Сравнение -->
+        <div class="tender__compare">
+          <article class="tender__card tender__card--good">
+            <h3 class="tender__card-title">С техническим заданием</h3>
+            <ul class="tender__points">
+              <li>Сделаем всё за день</li>
+              <li>Отвечает на каждый пункт задания</li>
+            </ul>
+            <p class="tender__verdict">Подходит</p>
+          </article>
+          <article class="tender__card tender__card--bad">
+            <h3 class="tender__card-title">Без технического задания</h3>
+            <ul class="tender__points">
+              <li>Цену скажем потом</li>
+              <li>Задание не читали</li>
+              <li>Опыта пока нет</li>
+            </ul>
+            <p class="tender__verdict">Не подходит</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- SEO-статья -->
+    <section class="article section">
+      <div class="container">
+        <h2 class="section__title">Рекламное агентство РостСайт в Москве: почему из тысячи предложений заказ выгоднее доверить нам</h2>
+
+        <!-- Оглавление -->
+        <nav class="article__toc" aria-label="В этой статье">
+          <p class="article__toc-title"><b>В этой статье</b></p>
+          <ol>
+              <li><a href="#article-office">Что вы получаете вместо офиса в бизнес-центре</a></li>
+              <li><a href="#article-click">Чем дороже клик в Москве, тем важнее, что происходит после клика</a></li>
+              <li><a href="#article-subcontract">Субподряд: почему мы обходимся без него</a></li>
+              <li><a href="#article-demand">Если по главным запросам Москвы не пробиться: где ещё есть спрос</a></li>
+              <li><a href="#article-team">Почему проект не передают из рук в руки</a></li>
+              <li><a href="#article-price">Почему цену мы называем после разбора, а не в первом письме</a></li>
+              <li><a href="#article-faq">Отвечаем без маркетингового тумана</a></li>
+          </ol>
+        </nav>
+
+        <p>Вступление — перенести с оригинала.</p>
+
+        <h3 class="article__subtitle" id="article-office">Что вы получаете вместо офиса в бизнес-центре</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+
+        <h3 class="article__subtitle" id="article-click">Чем дороже клик в Москве, тем важнее, что происходит после клика</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+        <ul>
+          <li>Пункт списка — перенести с оригинала.</li>
+          <li>Пункт списка — перенести с оригинала.</li>
+        </ul>
+
+        <h3 class="article__subtitle" id="article-subcontract">Субподряд: почему мы обходимся без него</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+
+        <h3 class="article__subtitle" id="article-demand">Если по главным запросам Москвы не пробиться: где ещё есть спрос</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+
+        <h3 class="article__subtitle" id="article-team">Почему проект не передают из рук в руки</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+
+        <h3 class="article__subtitle" id="article-price">Почему цену мы называем после разбора, а не в первом письме</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+
+        <h3 class="article__subtitle" id="article-faq">Отвечаем без маркетингового тумана</h3>
+        <p>Текст раздела — перенести с оригинала.</p>
+      </div>
+    </section>
+    <!-- Финальная форма -->
+    <section class="final section">
+      <div class="container">
+        <h2 class="section__title">Закажите рекламу и продвижение бизнеса</h2>
+        <p class="final__text">Расскажите, что вы продаёте, а мы предложим, где искать покупателей.</p>
+
+        <form class="final__form" action="php/send.php" method="post">
+          <input type="hidden" name="form_name" value="final">
+
+          <label class="final__label" for="final-product">Что вы продаёте?</label>
+          <input class="field" type="text" id="final-product" name="product" placeholder="Например, кухни" required>
+
+          <label class="final__label" for="final-phone">Телефон</label>
+          <input class="field" type="tel" id="final-phone" name="phone" required>
+
+          <label class="final__label" for="final-name">Имя</label>
+          <input class="field" type="text" id="final-name" name="name">
+
+          <label class="final__label" for="final-budget">Ваша цена за рекламу</label>
+          <input class="field" type="text" id="final-budget" name="budget" placeholder="Сколько готовы вложить">
+
+          <button class="button" type="submit">Получить предложение</button>
+          <p class="final__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
+        </form>
+
+        <a class="final__check" href="#">Или проверьте свой сайт на ошибки за 49 секунд</a>
       </div>
     </section>
   </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <address class="footer__contacts">
+        <p><b>Адрес офиса:</b> адрес — перенести с оригинала</p>
+        <p><b>Часы работы:</b> часы — перенести с оригинала</p>
+        <p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+        <p><a href="mailto:info@example.com">info@example.com</a></p>
+      </address>
+      <button class="button" type="button">Заказать звонок</button>
+
+      <!-- Ссылки подвала -->
+      <nav class="footer__nav" aria-label="Карта сайта">
+        <div class="footer__column">
+          <h2 class="footer__title">Разработка</h2>
+          <ul class="footer__list">
+            <li><a href="#">Создание сайтов</a></li>
+            <li><a href="#">Мобильные приложения</a></li>
+            <li><a href="#">VR и AR</a></li>
+            <li><a href="#">Разработка игр</a></li>
+            <li><a href="#">Чат-боты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__column">
+          <h2 class="footer__title">Продвижение и маркетинг</h2>
+          <ul class="footer__list">
+            <li><a href="#">SEO-продвижение</a></li>
+            <li><a href="#">Продвижение в нейросетях</a></li>
+            <li><a href="#">Контекстная реклама</a></li>
+            <li><a href="#">SMM-продвижение</a></li>
+            <li><a href="#">Яндекс.Карты и 2GIS</a></li>
+            <li><a href="#">Продвижение на Авито</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h2 class="footer__title">Поддержка</h2>
+          <ul class="footer__list">
+            <li><a href="#">Техническая поддержка</a></li>
+            <li><a href="#">Белые списки</a></li>
+            <li><a href="#">Проверка на вирусы</a></li>
+            <li><a href="#">152-ФЗ</a></li>
+            <li><a href="#">Ускорение сайта</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h2 class="footer__title">Компания</h2>
+          <ul class="footer__list">
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Кейсы</a></li>
+            <li><a href="#">Контакты</a></li>
+            <li><a href="#">Вакансии</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h2 class="footer__title">Полезное</h2>
+          <ul class="footer__list">
+            <li><a href="#">Цены</a></li>
+            <li><a href="#">Отзывы</a></li>
+            <li><a href="#">Новости IT</a></li>
+            <li><a href="#">Инструменты</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Реквизиты -->
+      <div class="footer__bottom">
+        <p class="footer__legal">ИП Фамилия Имя Отчество, ИНН 000000000000</p>
+        <ul class="footer__docs">
+          <li><a href="#">Политика конфиденциальности</a></li>
+          <li><a href="#">Согласие на обработку персональных данных</a></li>
+          <li><a href="#">Реквизиты организации</a></li>
+          <li><a href="#">Политика использования файлов Cookie</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Окно: заказать звонок -->
+  <dialog class="modal" id="modal-callback" aria-labelledby="modal-callback-title">
+    <button class="modal__close" type="button" aria-label="Закрыть"></button>
+    <h2 class="modal__title" id="modal-callback-title">Заказать звонок</h2>
+    <form class="modal__form" action="php/send.php" method="post">
+      <input type="hidden" name="form_name" value="callback">
+      <label class="modal__label" for="callback-name">Имя</label>
+      <input class="field" type="text" id="callback-name" name="name">
+      <label class="modal__label" for="callback-phone">Телефон</label>
+      <input class="field" type="tel" id="callback-phone" name="phone" required>
+      <button class="button" type="submit">Перезвоните мне</button>
+      <p class="modal__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
+    </form>
+  </dialog>
+
+  <!-- Окно: выбор города -->
+  <dialog class="modal" id="modal-city" aria-labelledby="modal-city-title">
+    <button class="modal__close" type="button" aria-label="Закрыть"></button>
+    <h2 class="modal__title" id="modal-city-title">Выберите город</h2>
+    <ul class="modal__cities">
+      <li><button class="modal__city" type="button">Москва</button></li>
+      <li><button class="modal__city" type="button">Санкт-Петербург</button></li>
+      <li><button class="modal__city" type="button">Самара</button></li>
+      <li><button class="modal__city" type="button">Тольятти</button></li>
+    </ul>
+  </dialog>
+
+  <!-- Окно: видео -->
+  <dialog class="modal modal--video" id="modal-video" aria-label="Видео">
+    <button class="modal__close" type="button" aria-label="Закрыть"></button>
+    <div class="modal__video"></div>
+  </dialog>
+
+  <!-- Кнопка наверх -->
+  <button class="scroll-top" type="button" aria-label="Наверх" hidden></button>
+
+  <!-- Плашка cookie -->
+  <div class="cookie" role="region" aria-label="Файлы cookie" hidden>
+    <p class="cookie__text">Мы используем файлы cookie. Подробнее — в <a href="#">политике</a>.</p>
+    <button class="button" type="button">Принять</button>
+  </div>
 </body>
 </html>
