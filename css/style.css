@@ -207,8 +207,9 @@ a {
 }
 
 .modal {
-  width: min(480px, 100% - 24px);
-  padding: 2.5rem 2rem 2rem;
+  width: calc(100% - 24px);
+  max-width: 480px;
+  padding: 0;
   border: none;
   border-radius: 16px;
 }
@@ -217,9 +218,16 @@ a {
 }
 
 .modal--video {
-  width: min(960px, 100% - 24px);
-  padding: 2.5rem 0.5rem 0.5rem;
+  max-width: 960px;
   background: #000;
+}
+.modal--video .modal__body {
+  padding: 2.5rem 0.5rem 0.5rem;
+}
+
+.modal__body {
+  position: relative;
+  padding: 2.5rem 2rem 2rem;
 }
 
 .modal__video {
@@ -621,7 +629,7 @@ a {
   .footer__title {
     margin-bottom: 0;
   }
-  .footer__column:has([aria-expanded=false]) .footer__list {
+  .footer__column:not(.is-open) .footer__list {
     display: none;
   }
   .footer__list {
@@ -1383,7 +1391,7 @@ a {
   color: #fff;
   transition: flex-grow 0.4s;
 }
-.cases__item:has([aria-expanded=true]) {
+.cases__item.is-open {
   flex-grow: 1;
 }
 @media (max-width: 991.98px) {
@@ -1504,9 +1512,8 @@ a {
   border-radius: 8px;
   cursor: pointer;
 }
-.calc__option:has(:checked) {
-  border-color: #d92b2b;
-  background: #fff4f4;
+.calc__option input {
+  accent-color: #d92b2b;
 }
 
 .calc__label {
@@ -1997,7 +2004,8 @@ a {
 .wheel__disk {
   display: grid;
   place-items: center;
-  width: min(420px, 100%);
+  width: 100%;
+  max-width: 420px;
   aspect-ratio: 1;
   margin-inline: auto;
   border: 8px solid #17324a;

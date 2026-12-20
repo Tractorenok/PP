@@ -1,4 +1,4 @@
-// Услуги: вкладки направлений и сетка карточек-ссылок в панели.
+// услуги
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -12,7 +12,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  // На телефоне вкладки в одну строку, листаются пальцем
+  // на телефоне листаются пальцем
   @include media-down(md) {
     display: flex;
     overflow-x: auto;
@@ -36,7 +36,7 @@
     scroll-snap-align: start;
   }
 
-  // Выбранная вкладка: состояние берём из aria-selected, отдельный класс не нужен
+  // выбранная вкладка
   &[aria-selected="true"] {
     border-color: $c-red;
     background: #fff4f4;

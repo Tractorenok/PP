@@ -1,19 +1,23 @@
-// Горизонтальный аккордеон проектов: открыта всегда одна карточка.
-// JS меняет только aria-expanded и hidden, ширину карточки задаёт CSS через :has().
+// аккордеон проектов: открыта одна карточка
 export function initCases() {
-  const list = document.querySelector('[data-cases]');
-  if (!list) return;
+  const items = document.querySelectorAll('.cases__item');
+  if (!items.length) return;
 
-  const toggles = list.querySelectorAll('.cases__toggle');
+  items.forEach((item) => {
+    const button = item.querySelector('.cases__toggle');
 
-  list.addEventListener('click', (event) => {
-    const current = event.target.closest('.cases__toggle');
-    if (!current) return;
+    button.addEventListener('click', () => {
+      // сначала закрываем все
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.cases__toggle').setAttribute('aria-expanded', false);
+        other.querySelector('.cases__content').hidden = true;
+      });
 
-    toggles.forEach((toggle) => {
-      const open = toggle === current;
-      toggle.setAttribute('aria-expanded', open);
-      document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
+      // потом открываем нажатую
+      item.classList.add('is-open');
+      button.setAttribute('aria-expanded', true);
+      item.querySelector('.cases__content').hidden = false;
     });
   });
 }

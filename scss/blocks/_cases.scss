@@ -1,5 +1,4 @@
-// Проекты: горизонтальный аккордеон. Открытая карточка широкая,
-// закрытые — узкие полосы с вертикальной подписью. Ниже 992px — обычный вертикальный.
+// проекты (горизонтальный аккордеон)
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -16,15 +15,15 @@
 
 .cases__item {
   display: flex;
-  flex: 0 0 72px; // закрытая карточка — полоса 72px
+  flex: 0 0 72px;
   overflow: hidden;
   border-radius: 20px;
   background: $c-heading;
   color: $c-white;
   transition: flex-grow 0.4s;
 
-  // :has — «у которого внутри есть». Открытая карточка занимает всё свободное место.
-  &:has([aria-expanded="true"]) {
+  // открытая карточка занимает всё место
+  &.is-open {
     flex-grow: 1;
   }
 
@@ -43,7 +42,7 @@
   font-weight: 700;
   font-size: 1.1rem;
   cursor: pointer;
-  writing-mode: vertical-rl; // подпись снизу вверх
+  writing-mode: vertical-rl;
   transform: rotate(180deg);
 
   @include media-down(lg) {

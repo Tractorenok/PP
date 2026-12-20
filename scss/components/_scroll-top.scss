@@ -1,4 +1,4 @@
-// Кнопка «наверх»: круглая, в правом нижнем углу, поверх страницы.
+// кнопка наверх
 @use "../abstracts/variables" as *;
 
 .scroll-top {
@@ -13,7 +13,7 @@
   background: $c-red;
   cursor: pointer;
 
-  // Стрелка вверх: квадрат с двумя рамками, повёрнутый на 45°
+  // стрелка
   &::before {
     content: "";
     position: absolute;

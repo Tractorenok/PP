@@ -1,4 +1,4 @@
-// Первый экран: слева текст и форма, справа слон и кнопки каналов.
+// первый экран
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -7,7 +7,6 @@
   background: $bg-sky;
 }
 
-// Две колонки на широком экране, одна — на узком
 .hero__inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -40,14 +39,14 @@
   line-height: 1.5;
 }
 
-// Форма: два поля рядом, кнопка и согласие на всю ширину
+// форма
 .hero__form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem 1rem;
   max-width: 560px;
 
-  // Подписи стоят в первой строке, поля — во второй
+  // подписи в первой строке, поля во второй
   .hero__label {
     grid-row: 1;
   }
@@ -58,7 +57,7 @@
 
   .button,
   .hero__consent {
-    grid-column: 1 / -1; // от первой до последней линии сетки
+    grid-column: 1 / -1;
   }
 
   @include media-down(sm) {
@@ -81,11 +80,11 @@
   color: $c-muted;
 
   a {
-    color: inherit; // красная ссылка на голубом фоне читается плохо
+    color: inherit;
   }
 }
 
-// Справа: место под иллюстрацию слона (заглушка), табличка и каналы
+// слон и кнопки каналов
 .hero__game {
   display: grid;
   justify-items: center;
@@ -107,7 +106,7 @@
   font-size: 2.5rem;
   font-weight: 800;
   color: $c-ink;
-  transform: rotate(-4deg); // табличка висит чуть криво
+  transform: rotate(-4deg);
 }
 
 .hero__hint {

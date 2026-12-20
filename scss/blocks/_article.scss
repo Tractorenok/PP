@@ -1,4 +1,4 @@
-// SEO-статья: обычный текст и оглавление-якоря.
+// SEO-статья
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -26,6 +26,6 @@
 .article__subtitle {
   margin-block: 2rem 1rem;
   font-size: clamp(1.4rem, 3vw, 2rem);
-  // Якорь не прячется под липкой шапкой
+  // чтобы шапка не закрывала заголовок
   scroll-margin-top: 90px;
 }

@@ -16,14 +16,14 @@
   cursor: pointer;
 }
 
-// Наведение только там, где есть мышь: на телефоне hover «залипает»
+// hover только для мыши
 @media (hover: hover) {
   .button:hover {
     filter: brightness(1.1);
   }
 }
 
-// Кнопка в шапке: ярче, ниже и круглее основной
+// кнопка в шапке
 .button--header {
   min-height: 44px;
   padding: 0.5rem 1.2rem;
@@ -32,14 +32,14 @@
   font-size: 1rem;
 }
 
-// Второстепенная кнопка: прозрачная с рамкой
+// кнопка с рамкой
 .button--outline {
   border: 2px solid currentColor;
   background: transparent;
   color: $c-red;
 }
 
-// «Объёмная» кнопка каналов: тень снизу как у клавиши
+// объёмная кнопка каналов
 .button--channel {
   min-height: 56px;
   border: 2px solid $c-ink;
@@ -50,7 +50,6 @@
   box-shadow: 0 4.8px 0 $c-ink;
   transition: transform 0.1s, box-shadow 0.1s;
 
-  // При нажатии кнопка опускается, тень уменьшается
   &:active,
   &.is-active {
     transform: translateY(3px);

@@ -1,9 +1,8 @@
-// Точка входа: импортируем модули и запускаем каждый.
-// Каждый модуль сам проверяет, есть ли его элементы на странице.
 import { initHeader } from './modules/header.js';
 import { initModals } from './modules/modal.js';
 import { initScrollTop } from './modules/scroll-top.js';
 import { initTabs } from './modules/tabs.js';
+import { initTeam } from './modules/team.js';
 import { initCases } from './modules/cases.js';
 import { initCounters } from './modules/counters.js';
 import { initVideo } from './modules/video.js';
@@ -14,6 +13,7 @@ initHeader();
 initModals();
 initScrollTop();
 initTabs();
+initTeam();
 initCases();
 initCounters();
 initVideo();

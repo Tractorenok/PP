@@ -1,49 +1,52 @@
-// Шапка: тень при прокрутке, бургер, выпадающее меню «Услуги».
-// Закрытие по Esc и по клику мимо меню.
+// шапка: тень при скролле, бургер, подменю "Услуги"
 export function initHeader() {
   const header = document.querySelector('[data-header]');
   if (!header) return;
 
   const burger = header.querySelector('[data-burger]');
   const nav = header.querySelector('[data-nav]');
-  const submenuButtons = header.querySelectorAll('[data-submenu-toggle]');
+  const submenuButton = header.querySelector('[data-submenu-toggle]');
+  const submenu = document.getElementById('submenu-services');
 
-  // Тень и уменьшенная высота, как только страницу сдвинули вниз.
-  // passive: true обещает браузеру, что мы не отменяем прокрутку, — так она плавнее.
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // тень при скролле
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      header.classList.add('is-scrolled');
+    } else {
+      header.classList.remove('is-scrolled');
+    }
+  });
 
-  // Открыть/закрыть: aria-expanded говорит скринридеру, открыто ли меню,
-  // а класс is-open показывает его через CSS.
-  const setOpen = (button, panel, open) => {
-    button.setAttribute('aria-expanded', open);
-    panel.classList.toggle('is-open', open);
-  };
-
-  const closeAll = () => {
-    setOpen(burger, nav, false);
-    submenuButtons.forEach((btn) => setOpen(btn, document.getElementById(btn.getAttribute('aria-controls')), false));
-  };
-
+  // бургер
   burger.addEventListener('click', () => {
-    const open = burger.getAttribute('aria-expanded') !== 'true';
-    setOpen(burger, nav, open);
+    const isOpen = nav.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', isOpen);
   });
 
-  submenuButtons.forEach((btn) => {
-    const submenu = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.addEventListener('click', () => {
-      setOpen(btn, submenu, btn.getAttribute('aria-expanded') !== 'true');
-    });
+  // подменю
+  submenuButton.addEventListener('click', () => {
+    const isOpen = submenu.classList.toggle('is-open');
+    submenuButton.setAttribute('aria-expanded', isOpen);
   });
 
+  function closeMenu() {
+    nav.classList.remove('is-open');
+    submenu.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', false);
+    submenuButton.setAttribute('aria-expanded', false);
+  }
+
+  // закрытие по Esc
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeAll();
+    if (event.key === 'Escape') {
+      closeMenu();
+    }
   });
 
-  // Клик вне шапки закрывает всё; closest ищет шапку среди родителей цели клика.
+  // закрытие по клику мимо шапки
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('[data-header]')) closeAll();
+    if (!header.contains(event.target)) {
+      closeMenu();
+    }
   });
 }

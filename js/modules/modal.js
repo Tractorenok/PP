@@ -1,22 +1,25 @@
-// Модалки на <dialog>: любая кнопка с data-modal="id" открывает окно с этим id.
-// Esc браузер обрабатывает сам: showModal() даёт это бесплатно.
+// модалки: кнопка с data-modal="id" открывает <dialog> с этим id
 export function initModals() {
-  document.querySelectorAll('[data-modal]').forEach((button) => {
-    const dialog = document.getElementById(button.dataset.modal);
-    if (!dialog) return;
-    button.addEventListener('click', () => dialog.showModal());
+  const buttons = document.querySelectorAll('[data-modal]');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.modal);
+      dialog.showModal();
+    });
   });
 
-  document.querySelectorAll('dialog').forEach((dialog) => {
-    dialog.addEventListener('click', (event) => {
-      // Клик по фону: target — сам <dialog>, а точка клика вне его прямоугольника.
-      // Клик по внутреннему отступу окна тоже даёт target === dialog,
-      // поэтому без проверки прямоугольника окно закрывалось бы и от него.
-      const rect = dialog.getBoundingClientRect();
-      const outside = event.clientX < rect.left || event.clientX > rect.right
-        || event.clientY < rect.top || event.clientY > rect.bottom;
+  const dialogs = document.querySelectorAll('dialog');
 
-      if (event.target.closest('[data-modal-close]') || (event.target === dialog && outside)) {
+  dialogs.forEach((dialog) => {
+    // крестик
+    dialog.querySelector('[data-modal-close]').addEventListener('click', () => {
+      dialog.close();
+    });
+
+    // клик по фону (всё содержимое лежит в .modal__body, значит мимо него — это фон)
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
         dialog.close();
       }
     });

@@ -101,7 +101,7 @@
 
         <div class="tabs">
           <!-- Вкладки -->
-          <div class="tabs__list" role="tablist" data-tabs aria-label="Направления услуг">
+          <div class="tabs__list" role="tablist" aria-label="Направления услуг">
             <button class="tabs__tab" type="button" role="tab" id="tab-it" aria-selected="true" aria-controls="panel-it">
               <span class="tabs__tab-title">IT-решения</span>
               <span class="tabs__tab-sub">Разработка</span>
@@ -222,8 +222,8 @@
         <h2 class="section__title">Наши проекты: от рекламы электромобиля до онлайн-сервисов</h2>
         <p class="section__subtitle">Чем необычнее задача, тем интереснее работать.</p>
 
-        <ul class="cases__list" data-cases>
-          <li class="cases__item">
+        <ul class="cases__list">
+          <li class="cases__item is-open">
             <button class="cases__toggle" type="button" aria-expanded="true" aria-controls="case-car">Электромобиль</button>
             <div class="cases__content" id="case-car">
               <h3 class="cases__title">Электромобиль Лада Вольта</h3>
@@ -891,13 +891,13 @@
           <blockquote class="team__quote">
             <p>Цитата — перенести с оригинала.</p>
           </blockquote>
-          <p class="team__name"><b data-tab-name>Владимир Кривов</b></p>
+          <p class="team__name"><b>Владимир Кривов</b></p>
           <p class="team__role">Должность — перенести с оригинала.</p>
           <a class="team__all" href="#">Познакомиться со всеми</a>
         </div>
 
         <!-- Аватары -->
-        <div class="team__avatars" role="tablist" data-tabs aria-label="Сотрудники">
+        <div class="team__avatars" role="tablist" aria-label="Сотрудники">
             <button class="team__avatar" type="button" role="tab" id="team-tab-1" aria-selected="true" aria-controls="team-panel"><span class="visually-hidden">Владимир Кривов</span></button>
             <button class="team__avatar" type="button" role="tab" id="team-tab-2" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Александр Кривов</span></button>
             <button class="team__avatar" type="button" role="tab" id="team-tab-3" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Екатерина Кривова</span></button>
@@ -1265,35 +1265,41 @@
 
   <!-- Окно: заказать звонок -->
   <dialog class="modal" id="modal-callback" aria-labelledby="modal-callback-title">
-    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
-    <h2 class="modal__title" id="modal-callback-title">Заказать звонок</h2>
-    <form class="modal__form" action="php/send.php" method="post">
-      <input type="hidden" name="form_name" value="callback">
-      <label class="modal__label" for="callback-name">Имя</label>
-      <input class="field" type="text" id="callback-name" name="name">
-      <label class="modal__label" for="callback-phone">Телефон</label>
-      <input class="field" type="tel" id="callback-phone" name="phone" required>
-      <button class="button" type="submit">Перезвоните мне</button>
-      <p class="modal__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
-    </form>
+    <div class="modal__body">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+      <h2 class="modal__title" id="modal-callback-title">Заказать звонок</h2>
+      <form class="modal__form" action="php/send.php" method="post">
+        <input type="hidden" name="form_name" value="callback">
+        <label class="modal__label" for="callback-name">Имя</label>
+        <input class="field" type="text" id="callback-name" name="name">
+        <label class="modal__label" for="callback-phone">Телефон</label>
+        <input class="field" type="tel" id="callback-phone" name="phone" required>
+        <button class="button" type="submit">Перезвоните мне</button>
+        <p class="modal__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
+      </form>
+    </div>
   </dialog>
 
   <!-- Окно: выбор города -->
   <dialog class="modal" id="modal-city" aria-labelledby="modal-city-title">
-    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
-    <h2 class="modal__title" id="modal-city-title">Выберите город</h2>
-    <ul class="modal__cities">
-      <li><button class="modal__city" type="button">Москва</button></li>
-      <li><button class="modal__city" type="button">Санкт-Петербург</button></li>
-      <li><button class="modal__city" type="button">Самара</button></li>
-      <li><button class="modal__city" type="button">Тольятти</button></li>
-    </ul>
+    <div class="modal__body">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+      <h2 class="modal__title" id="modal-city-title">Выберите город</h2>
+      <ul class="modal__cities">
+        <li><button class="modal__city" type="button">Москва</button></li>
+        <li><button class="modal__city" type="button">Санкт-Петербург</button></li>
+        <li><button class="modal__city" type="button">Самара</button></li>
+        <li><button class="modal__city" type="button">Тольятти</button></li>
+      </ul>
+    </div>
   </dialog>
 
   <!-- Окно: видео -->
   <dialog class="modal modal--video" id="modal-video" aria-label="Видео">
-    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
-    <div class="modal__video"></div>
+    <div class="modal__body">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
+      <div class="modal__video"></div>
+    </div>
   </dialog>
 
   <!-- Кнопка наверх -->

@@ -1,9 +1,9 @@
-// «А мы нормальные!»: карточка с кнопкой «Дать рубль!» и силомер.
+// а мы нормальные
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .fair {
-  // Цирковые лучи: конический градиент из красных и жёлтых секторов
+  // цирковые лучи
   background: repeating-conic-gradient(from 0deg at 50% 100%, $c-red 0deg 10deg, #ffcb2e 10deg 20deg);
 }
 
@@ -79,7 +79,6 @@
   background: $c-white;
   cursor: pointer;
 
-  // Нота символом из шрифта
   &::before {
     content: "♪";
     font-size: 1.2rem;
@@ -103,7 +102,7 @@
   font-weight: 700;
 }
 
-// Силомер: столбик из 4 делений, нижнее — первое
+// силомер
 .fair__meter {
   display: flex;
   flex-direction: column-reverse;
@@ -120,7 +119,6 @@
     font-weight: 700;
     transition: background 0.2s;
 
-    // Деление «зажигает» JS классом is-lit
     &.is-lit {
       background: #ffd84f;
     }

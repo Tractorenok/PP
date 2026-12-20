@@ -1,4 +1,4 @@
-// RosTube: лента видео, на узком экране листается.
+// RosTube
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -15,7 +15,7 @@
 
 .tube__list {
   display: grid;
-  grid-auto-flow: column; // все видео в одну строку
+  grid-auto-flow: column;
   grid-auto-columns: minmax(260px, 1fr);
   gap: 1rem;
   overflow-x: auto;

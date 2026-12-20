@@ -1,17 +1,15 @@
-// Шапка: логотип, меню, город, телефон, кнопка звонка.
-// Ниже 1200px меню прячется в бургер.
+// шапка
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
 .header {
-  // sticky: шапка едет вместе со страницей и прилипает к верху экрана
   position: sticky;
   top: 0;
   z-index: 100;
   background: $c-white;
   transition: box-shadow 0.2s;
 
-  // Класс ставит JS, когда страницу прокрутили
+  // при скролле (класс ставит JS)
   &.is-scrolled {
     box-shadow: 0 2px 12px rgba($c-ink, 0.15);
   }
@@ -30,7 +28,7 @@
 }
 
 .header__logo {
-  margin-right: auto; // отодвигает всё остальное вправо
+  margin-right: auto;
   font-family: $font-display;
   font-size: 2rem;
   font-weight: 800;
@@ -38,7 +36,7 @@
   text-decoration: none;
 }
 
-// Бургер виден только ниже 1200px
+// бургер меню
 .header__burger {
   display: none;
   position: relative;
@@ -51,11 +49,11 @@
 
   @include media-down(xl) {
     display: block;
-    order: 10; // в самый конец строки
+    order: 10;
   }
 }
 
-// Три полоски: средняя — сам span, верхняя и нижняя — ::before и ::after
+// три полоски бургера
 .header__burger-line,
 .header__burger-line::before,
 .header__burger-line::after {
@@ -85,7 +83,7 @@
   }
 }
 
-// Открытое меню: полоски складываются в крестик
+// открытый бургер — крестик
 .header__burger[aria-expanded="true"] .header__burger-line {
   background: transparent;
 
@@ -100,7 +98,6 @@
 
 .header__nav {
   @include media-down(xl) {
-    // На узком экране меню — выпадающая панель под шапкой
     display: none;
     position: absolute;
     top: 100%;

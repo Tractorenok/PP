@@ -1,25 +1,26 @@
-// Плашка cookie: показываем, пока человек не нажал «Принять», и запоминаем выбор.
+// плашка cookie, выбор запоминаем в localStorage
 export function initCookie() {
   const banner = document.querySelector('[data-cookie]');
   if (!banner) return;
-  const KEY = 'cookie-accepted';
 
-  // localStorage может быть недоступен (приватный режим, запрет cookie) —
-  // тогда браузер бросает ошибку, и без try/catch сломались бы все скрипты ниже
+  const button = banner.querySelector('[data-cookie-accept]');
+
+  // localStorage может быть запрещён (например, в режиме инкогнито), поэтому try/catch
   try {
-    if (localStorage.getItem(KEY)) return;
-  } catch {
-    // хранилища нет — просто показываем плашку
+    if (localStorage.getItem('cookie-accepted')) return;
+  } catch (error) {
+    console.log('localStorage недоступен');
   }
 
   banner.hidden = false;
 
-  banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
+  button.addEventListener('click', () => {
     banner.hidden = true;
+
     try {
-      localStorage.setItem(KEY, '1');
-    } catch {
-      // не запомнили — покажем снова при следующем визите
+      localStorage.setItem('cookie-accepted', 'yes');
+    } catch (error) {
+      console.log('localStorage недоступен');
     }
   });
 }

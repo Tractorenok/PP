@@ -1,22 +1,32 @@
-// Модальные окна на теге <dialog>. Открывает и закрывает modal.js.
+// модальные окна
 @use "../abstracts/variables" as *;
 
 .modal {
-  width: min(480px, 100% - 2 * $gutter);
-  padding: 2.5rem 2rem 2rem;
+  width: calc(100% - 24px);
+  max-width: 480px;
+  padding: 0;
   border: none;
   border-radius: 16px;
 
-  // Затемнение фона под окном — псевдоэлемент самого <dialog>
+  // затемнение фона
   &::backdrop {
     background: rgba($c-heading, 0.6);
   }
 }
 
 .modal--video {
-  width: min(960px, 100% - 2 * $gutter);
-  padding: 2.5rem 0.5rem 0.5rem;
+  max-width: 960px;
   background: #000;
+
+  .modal__body {
+    padding: 2.5rem 0.5rem 0.5rem;
+  }
+}
+
+// внутренняя часть окна (клик мимо неё — клик по фону)
+.modal__body {
+  position: relative;
+  padding: 2.5rem 2rem 2rem;
 }
 
 .modal__video {
@@ -29,7 +39,7 @@
   }
 }
 
-// Крестик из двух повёрнутых полосок
+// крестик
 .modal__close {
   position: absolute;
   top: 0.5rem;
@@ -102,7 +112,7 @@
   cursor: pointer;
 }
 
-// Пока нет ссылки на ролик, в окне видео — его название
+// название ролика, пока нет ссылки на видео
 .modal__video-title {
   display: grid;
   place-items: center;

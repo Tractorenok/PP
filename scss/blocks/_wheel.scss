@@ -1,4 +1,4 @@
-// Колесо скидок: жёлтый фон, колесо слева, форма справа.
+// колесо скидок
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -17,17 +17,18 @@
   }
 }
 
-// Колесо из 10 секторов: каждый 36°, цвета чередуются
+// колесо из 10 секторов
 .wheel__disk {
   display: grid;
   place-items: center;
-  width: min(420px, 100%);
+  width: 100%;
+  max-width: 420px;
   aspect-ratio: 1;
   margin-inline: auto;
   border: 8px solid $c-ink;
   border-radius: 50%;
   background: repeating-conic-gradient($c-red 0deg 36deg, $c-white 36deg 72deg);
-  transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1); // быстро, потом медленно
+  transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .wheel__spin {

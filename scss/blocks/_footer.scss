@@ -1,4 +1,4 @@
-// Подвал: контакты, 5 колонок ссылок, реквизиты.
+// подвал
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -24,11 +24,10 @@
   display: grid;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  font-style: normal; // <address> по умолчанию курсивный
+  font-style: normal;
   line-height: 1.5;
 }
 
-// Колонки: сколько поместится, но не уже 180px
 .footer__nav {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -65,7 +64,7 @@
   margin-top: 0.75rem;
 }
 
-// Кнопка-заголовок колонки: на широком экране выглядит как обычный заголовок
+// заголовок колонки (на телефоне — кнопка аккордеона)
 .footer__toggle {
   width: 100%;
   padding: 0;
@@ -76,7 +75,6 @@
   text-align: left;
   cursor: default;
 
-  // На телефоне — переключатель со стрелкой, а список под ним свёрнут
   @include media-down(md) {
     display: flex;
     justify-content: space-between;
@@ -98,8 +96,8 @@
     margin-bottom: 0;
   }
 
-  // Список виден, только когда кнопка его колонки в состоянии «открыто»
-  .footer__column:has([aria-expanded="false"]) .footer__list {
+  // свёрнутая колонка
+  .footer__column:not(.is-open) .footer__list {
     display: none;
   }
 

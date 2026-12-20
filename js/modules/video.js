@@ -1,31 +1,29 @@
-// Видео в модалке: любая кнопка с data-video открывает окно #modal-video.
-// В data-video можно положить ссылку для встраивания (embed), тогда покажется плеер.
-// Пока ссылок нет, в окне показывается название ролика.
+// видео в модалке: кнопка с data-video открывает #modal-video
 export function initVideo() {
   const dialog = document.getElementById('modal-video');
   if (!dialog) return;
-  const box = dialog.querySelector('.modal__video');
 
-  document.querySelectorAll('[data-video]').forEach((button) => {
+  const box = dialog.querySelector('.modal__video');
+  const buttons = document.querySelectorAll('[data-video]');
+
+  buttons.forEach((button) => {
     button.addEventListener('click', () => {
       const url = button.dataset.video;
+
       if (url) {
-        const iframe = document.createElement('iframe');
-        iframe.src = url;
-        iframe.title = button.textContent.replace(/\s+/g, ' ').trim();
-        iframe.allow = 'autoplay; fullscreen';
-        box.replaceChildren(iframe);
+        // есть ссылка — вставляем плеер
+        box.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen"></iframe>`;
       } else {
-        const text = document.createElement('p');
-        text.className = 'modal__video-title';
-        // replace сжимает переносы строк и отступы из разметки в один пробел
-        text.textContent = button.textContent.replace(/\s+/g, ' ').trim();
-        box.replaceChildren(text);
+        // ссылки пока нет — пишем название ролика
+        box.innerHTML = `<p class="modal__video-title">${button.innerText}</p>`;
       }
+
       dialog.showModal();
     });
   });
 
-  // Закрыли окно — убираем плеер, иначе ролик продолжит играть в фоне
-  dialog.addEventListener('close', () => box.replaceChildren());
+  // при закрытии убираем плеер, чтобы видео не играло дальше
+  dialog.addEventListener('close', () => {
+    box.innerHTML = '';
+  });
 }

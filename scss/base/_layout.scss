@@ -1,16 +1,14 @@
-// Общая раскладка: контейнер и секции.
+// контейнер и секции
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-// Контейнер: на узких экранах на всю ширину с полями по бокам,
-// а начиная с каждого брейкпоинта — своя максимальная ширина по центру.
+// контейнер
 .container {
   width: 100%;
-  margin-inline: auto; // auto слева и справа ставит блок по центру
+  margin-inline: auto;
   padding-inline: $gutter;
 
-  // Цикл по карте: $bp — имя (sm, md...), $width — ширина (540px, 720px...).
-  // Даёт 5 медиазапросов: от 576px ширина 540px, от 768px — 720px и т. д.
+  // своя ширина на каждом брейкпоинте
   @each $bp, $width in $container-widths {
     @include media-up($bp) {
       max-width: $width;
@@ -27,13 +25,13 @@
   font-weight: 800;
   line-height: 0.94;
 }
-// Под заголовком всегда отступ; если есть подзаголовок, он подтягивается ближе
+// заголовок и подзаголовок секции
 .section__title {
   margin-bottom: 2rem;
 }
 
 .section__subtitle {
-  max-width: 60ch; // строка не длиннее ~60 символов, так легче читать
+  max-width: 60ch;
   margin-top: -1rem;
   margin-bottom: 2.5rem;
   color: $c-muted;
@@ -41,8 +39,7 @@
   line-height: 1.5; // 28.8px
 }
 
-// Текст для скринридера: на экране его нет, но вслух он читается.
-// display: none не подходит — такой текст не читает и скринридер.
+// скрыть текст, но оставить для скринридера
 .visually-hidden {
   position: absolute;
   width: 1px;

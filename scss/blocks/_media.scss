@@ -1,4 +1,4 @@
-// СМИ: число интервью, превью видео, логотипы каналов.
+// СМИ
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -19,7 +19,7 @@
   }
 }
 
-// Первое видео большое на две строки, остальные справа
+// первое видео большое
 .media__videos {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
@@ -54,7 +54,7 @@
   text-align: left;
   cursor: pointer;
 
-  // Значок «play» — треугольник из рамок
+  // значок play
   &::before {
     content: "";
     position: absolute;

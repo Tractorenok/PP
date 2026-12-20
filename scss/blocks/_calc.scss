@@ -1,4 +1,4 @@
-// Калькулятор: индикатор шагов и три шага формы.
+// калькулятор
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -21,7 +21,7 @@
     content: counter(calc) ". ";
   }
 
-  // Текущий шаг: JS ставит aria-current="step"
+  // текущий шаг
   &[aria-current="step"] {
     border-color: $c-red;
     color: $c-heading;
@@ -70,9 +70,8 @@
   border-radius: 8px;
   cursor: pointer;
 
-  &:has(:checked) {
-    border-color: $c-red;
-    background: #fff4f4;
+  input {
+    accent-color: $c-red;
   }
 }
 
@@ -92,7 +91,7 @@
 }
 
 .calc__group-title {
-  float: left; // так legend встаёт в строку с вариантами, а не на рамку
+  float: left;
   min-width: 12rem;
   font-weight: 700;
 }

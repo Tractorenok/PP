@@ -1,4 +1,4 @@
-// Финальная форма: красный фон, 4 поля в 2 колонки.
+// финальная форма
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -36,14 +36,12 @@
     grid-column: 1 / -1;
   }
 
-  // На красном фоне кнопка белая с красным текстом
   .button {
     background: $c-white;
     color: $c-red;
   }
 }
 
-// Подпись и поле обёрнуты в .final__field — это одна ячейка сетки
 .final__field {
   display: grid;
   gap: 0.4rem;

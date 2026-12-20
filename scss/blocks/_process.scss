@@ -1,4 +1,4 @@
-// Процесс: синий фон, 6 шагов с номерами, «Взрыв продаж!».
+// процесс
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
@@ -19,7 +19,7 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 1rem;
-  counter-reset: step; // счётчик для номеров шагов
+  counter-reset: step;
 
   @include media-down(xl) {
     grid-template-columns: repeat(3, 1fr);
@@ -36,7 +36,7 @@
   background: rgba($c-white, 0.1);
   counter-increment: step;
 
-  // Номер шага рисует CSS-счётчик: 1, 2, 3...
+  // номер шага
   &::before {
     content: counter(step);
     display: grid;
