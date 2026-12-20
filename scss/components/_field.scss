@@ -10,3 +10,24 @@
   color: $c-text;
   background: $c-white;
 }
+// поле с ошибкой
+.field[aria-invalid="true"] {
+  border-color: $c-red;
+}
+
+.field-error {
+  min-height: 0;
+  margin-top: 0.25rem;
+  color: $c-red;
+  font-size: 0.85rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// сообщение после отправки формы
+.form-status {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}

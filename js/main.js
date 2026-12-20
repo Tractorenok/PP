@@ -8,6 +8,8 @@ import { initCounters } from './modules/counters.js';
 import { initVideo } from './modules/video.js';
 import { initFooterAccordion } from './modules/footer.js';
 import { initCookie } from './modules/cookie.js';
+import { initPhoneMask } from './modules/phone-mask.js';
+import { initForms } from './modules/forms.js';
 
 initHeader();
 initModals();
@@ -19,3 +21,5 @@ initCounters();
 initVideo();
 initFooterAccordion();
 initCookie();
+initPhoneMask();
+initForms();

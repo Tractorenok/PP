@@ -69,6 +69,11 @@
           <!-- Форма заявки -->
           <form class="hero__form" action="php/send.php" method="post">
             <input type="hidden" name="form_name" value="hero">
+            <!-- ловушка для ботов -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="website-1">Не заполняйте</label>
+              <input type="text" id="website-1" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <label class="hero__label" for="hero-product">Что вы продаёте?</label>
             <input class="field" type="text" id="hero-product" name="product" placeholder="Например, кухни" required>
             <label class="hero__label" for="hero-phone">Телефон</label>
@@ -331,6 +336,11 @@
 
         <form class="calc__form" action="php/send.php" method="post">
           <input type="hidden" name="form_name" value="calc">
+          <!-- ловушка для ботов -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website-2">Не заполняйте</label>
+            <input type="text" id="website-2" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
           <!-- Шаг 1 -->
           <fieldset class="calc__step">
@@ -993,6 +1003,11 @@
 
           <form class="wheel__form" action="php/send.php" method="post">
             <input type="hidden" name="form_name" value="wheel">
+            <!-- ловушка для ботов -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="website-3">Не заполняйте</label>
+              <input type="text" id="website-3" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <input type="hidden" name="prize" value="">
 
             <label class="wheel__label" for="wheel-site">Адрес сайта</label>
@@ -1154,6 +1169,11 @@
 
         <form class="final__form" action="php/send.php" method="post">
           <input type="hidden" name="form_name" value="final">
+          <!-- ловушка для ботов -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website-4">Не заполняйте</label>
+            <input type="text" id="website-4" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
           <div class="final__field">
             <label class="final__label" for="final-product">Что вы продаёте?</label>
@@ -1270,6 +1290,11 @@
       <h2 class="modal__title" id="modal-callback-title">Заказать звонок</h2>
       <form class="modal__form" action="php/send.php" method="post">
         <input type="hidden" name="form_name" value="callback">
+        <!-- ловушка для ботов -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="website-5">Не заполняйте</label>
+          <input type="text" id="website-5" name="website" tabindex="-1" autocomplete="off">
+        </div>
         <label class="modal__label" for="callback-name">Имя</label>
         <input class="field" type="text" id="callback-name" name="name">
         <label class="modal__label" for="callback-phone">Телефон</label>
