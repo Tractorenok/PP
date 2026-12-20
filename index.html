@@ -88,11 +88,11 @@
           <p class="hero__hint">Рекламы нет, покупателей тоже. Включите каналы</p>
           <!-- Кнопки каналов -->
           <ul class="hero__channels">
-            <li><button class="button button--channel" type="button">Сайт</button></li>
-            <li><button class="button button--channel" type="button">SEO</button></li>
-            <li><button class="button button--channel" type="button">Реклама</button></li>
-            <li><button class="button button--channel" type="button">Соцсети</button></li>
-            <li><button class="button button--channel" type="button">СМИ</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false">Сайт</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false">SEO</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false">Реклама</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false">Соцсети</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false">СМИ</button></li>
           </ul>
         </div>
       </div>
@@ -319,7 +319,7 @@
 
         <p class="process__boom">Взрыв продаж!</p>
 
-        <button class="button" type="button">Запустить мою кампанию</button>
+        <button class="button" type="button" data-process-start>Запустить мою кампанию</button>
       </div>
     </section>
     <!-- Калькулятор -->
@@ -365,7 +365,7 @@
             </div>
             <label class="calc__label" for="calc-niche-other">Нет в списке? Напишите</label>
             <input class="field" type="text" id="calc-niche-other" name="niche_other" placeholder="Например, аренда спецтехники">
-            <button class="button" type="button">Дальше</button>
+            <button class="button" type="button" data-calc-next>Дальше</button>
           </fieldset>
 
           <!-- Шаг 2 -->
@@ -408,7 +408,7 @@
               <label><input type="radio" name="crm" value="new"> Сделать</label>
             </fieldset>
             <p class="calc__hint">Переключите светофор там, где нужна помощь.</p>
-            <button class="button" type="button">Показать цену</button>
+            <button class="button" type="button" data-calc-price>Показать цену</button>
           </fieldset>
 
           <!-- Шаг 3 -->
@@ -842,7 +842,7 @@
         <div class="channel-game__start">
           <p class="channel-game__lead"><b>Шесть покупателей, шесть каналов рекламы</b></p>
           <p class="channel-game__rules">Покупатель скажет, как он ищет. Нажмите внизу канал, который его приведёт. На ответ 12 секунд.</p>
-          <button class="button" type="button">Начать игру</button>
+          <button class="button" type="button" data-game-start>Начать игру</button>
         </div>
 
         <!-- Экран: игра -->

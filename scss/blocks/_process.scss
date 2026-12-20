@@ -70,3 +70,30 @@
   font-weight: 800;
   color: #ffd84f;
 }
+
+// фитиль: шаги загораются по очереди
+.process.is-burning .process__step {
+  animation: burn 0.4s forwards;
+}
+
+.process.is-burning .process__step:nth-child(2) { animation-delay: 0.4s; }
+.process.is-burning .process__step:nth-child(3) { animation-delay: 0.8s; }
+.process.is-burning .process__step:nth-child(4) { animation-delay: 1.2s; }
+.process.is-burning .process__step:nth-child(5) { animation-delay: 1.6s; }
+.process.is-burning .process__step:nth-child(6) { animation-delay: 2s; }
+
+@keyframes burn {
+  to {
+    background: rgba(#ffd84f, 0.35);
+  }
+}
+
+.process__boom {
+  opacity: 0.3;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.process.is-done .process__boom {
+  opacity: 1;
+  transform: scale(1.15);
+}
