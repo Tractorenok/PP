@@ -135,6 +135,16 @@ a {
   line-height: 1.5;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -1809,7 +1819,7 @@ a {
   color: #fff;
 }
 .founder__call .button {
-  background: #2fb84f;
+  background: #17752f;
 }
 
 .founder__name {
@@ -1877,12 +1887,9 @@ a {
 .team__avatar {
   width: 64px;
   height: 64px;
-  overflow: hidden;
   border: 3px solid transparent;
   border-radius: 50%;
   background: #dbe4ea;
-  color: transparent;
-  font-size: 0.6rem;
   cursor: pointer;
 }
 .team__avatar[aria-selected=true] {
