@@ -101,7 +101,7 @@
 
         <div class="tabs">
           <!-- Вкладки -->
-          <div class="tabs__list" role="tablist" aria-label="Направления услуг">
+          <div class="tabs__list" role="tablist" data-tabs aria-label="Направления услуг">
             <button class="tabs__tab" type="button" role="tab" id="tab-it" aria-selected="true" aria-controls="panel-it">
               <span class="tabs__tab-title">IT-решения</span>
               <span class="tabs__tab-sub">Разработка</span>
@@ -222,7 +222,7 @@
         <h2 class="section__title">Наши проекты: от рекламы электромобиля до онлайн-сервисов</h2>
         <p class="section__subtitle">Чем необычнее задача, тем интереснее работать.</p>
 
-        <ul class="cases__list">
+        <ul class="cases__list" data-cases>
           <li class="cases__item">
             <button class="cases__toggle" type="button" aria-expanded="true" aria-controls="case-car">Электромобиль</button>
             <div class="cases__content" id="case-car">
@@ -230,7 +230,7 @@
               <p class="cases__text">Сделали всё: 3D-модель, рекламный ролик, сайт, продвижение, публикации в СМИ. Подняли интерес к бренду.</p>
               <div class="cases__actions">
                 <a class="button" href="#">Смотреть кейс электромобиля</a>
-                <button class="button button--outline" type="button">Рекламный ролик</button>
+                <button class="button button--outline" type="button" data-video>Рекламный ролик</button>
                 <button class="button button--outline" type="button">Проект целиком</button>
               </div>
             </div>
@@ -242,7 +242,7 @@
               <p class="cases__text">Сделали всё: 3D-модель, рекламный ролик, сайт, продвижение, публикации в СМИ. Подняли интерес к бренду.</p>
               <div class="cases__actions">
                 <a class="button" href="#">Смотреть кейс самолёта</a>
-                <button class="button button--outline" type="button">Смотреть ролик</button>
+                <button class="button button--outline" type="button" data-video>Смотреть ролик</button>
               </div>
             </div>
           </li>
@@ -458,25 +458,25 @@
 
         <ul class="media__videos">
           <li>
-            <button class="video-card video-card--big" type="button">
+            <button data-video class="video-card video-card--big" type="button">
               <span class="video-card__channel">1 канал</span>
               <span class="video-card__title">Покупки в приложении: цепная реакция</span>
             </button>
           </li>
           <li>
-            <button class="video-card" type="button">
+            <button data-video class="video-card" type="button">
               <span class="video-card__channel">1 канал</span>
               <span class="video-card__title">Промокоды: кому выгодно</span>
             </button>
           </li>
           <li>
-            <button class="video-card" type="button">
+            <button data-video class="video-card" type="button">
               <span class="video-card__channel">1 канал</span>
               <span class="video-card__title">Общение в мессенджерах</span>
             </button>
           </li>
           <li>
-            <button class="video-card" type="button">
+            <button data-video class="video-card" type="button">
               <span class="video-card__channel">1 канал</span>
               <span class="video-card__title">Почему фермерские продукты такие дорогие</span>
             </button>
@@ -501,7 +501,7 @@
     <section class="portfolio section">
       <div class="container">
         <h2 class="portfolio__title">
-          Портфолио: более <b class="portfolio__big">600</b> сайтов для бизнеса
+          Портфолио: более <b class="portfolio__big" data-counter>600</b> сайтов для бизнеса
         </h2>
         <a class="button" href="#">Смотреть всё портфолио</a>
 
@@ -514,7 +514,7 @@
       </div>
 
       <!-- Бегущая лента -->
-      <div class="portfolio__marquee">
+      <div class="portfolio__marquee" data-marquee>
         <ul class="portfolio__track">
             <li>
               <a class="result-card" href="#">
@@ -623,6 +623,120 @@
             </li>
             <li>
               <a class="result-card" href="#">
+                <b class="result-card__number">103 → 292</b>
+                <span class="result-card__text">ключевых запросов в топ-30 Яндекса</span>
+                <span class="result-card__site">oblako63.ru</span>
+              </a>
+            </li>
+        </ul>
+        <ul class="portfolio__track" aria-hidden="true">
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">×7,4</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">astksewka.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">×7,2</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">xplaw.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">0 → 96</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">sklon-samara.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">0 → 81</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">musorovoz.spb.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">7 → 1 257</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">goodbrand63.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">×2,8</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">laser-format.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">×2,8</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">zubki63.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">×2,4</b>
+                <span class="result-card__text">рост трафика из поиска</span>
+                <span class="result-card__site">vitastom-rzn.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">3 → 31</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">deti-medicina.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">129 из 129</b>
+                <span class="result-card__text">запросов в топ-10 Яндекса</span>
+                <span class="result-card__site">f-outdoor.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">119 из 119</b>
+                <span class="result-card__text">запросов в топ-10 Яндекса</span>
+                <span class="result-card__site">do-master.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">7 → 48</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">electrocentr.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">27 → 185</b>
+                <span class="result-card__text">достижений целей Метрики в месяц</span>
+                <span class="result-card__site">a2-epigraf.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">8 → 41</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">panorama-park63.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
+                <b class="result-card__number">6 → 24</b>
+                <span class="result-card__text">ключевых запросов в топ-3 Яндекса</span>
+                <span class="result-card__site">upak-mf71.ru</span>
+              </a>
+            </li>
+            <li>
+              <a class="result-card" href="#" tabindex="-1">
                 <b class="result-card__number">103 → 292</b>
                 <span class="result-card__text">ключевых запросов в топ-30 Яндекса</span>
                 <span class="result-card__site">oblako63.ru</span>
@@ -751,7 +865,7 @@
 
         <div class="founder__call">
           <p class="founder__name"><b>Владимир Кривов</b></p>
-          <button class="button" type="button">Ответить на звонок</button>
+          <button class="button" type="button" data-video>Ответить на звонок</button>
         </div>
 
         <div class="founder__letter">
@@ -777,13 +891,13 @@
           <blockquote class="team__quote">
             <p>Цитата — перенести с оригинала.</p>
           </blockquote>
-          <p class="team__name"><b>Владимир Кривов</b></p>
+          <p class="team__name"><b data-tab-name>Владимир Кривов</b></p>
           <p class="team__role">Должность — перенести с оригинала.</p>
           <a class="team__all" href="#">Познакомиться со всеми</a>
         </div>
 
         <!-- Аватары -->
-        <div class="team__avatars" role="tablist" aria-label="Сотрудники">
+        <div class="team__avatars" role="tablist" data-tabs aria-label="Сотрудники">
             <button class="team__avatar" type="button" role="tab" id="team-tab-1" aria-selected="true" aria-controls="team-panel"><span class="visually-hidden">Владимир Кривов</span></button>
             <button class="team__avatar" type="button" role="tab" id="team-tab-2" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Александр Кривов</span></button>
             <button class="team__avatar" type="button" role="tab" id="team-tab-3" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Екатерина Кривова</span></button>
@@ -815,23 +929,23 @@
         <button class="button" type="button" data-modal="modal-callback">Обсудить проект</button>
         <ul class="since__stats">
           <li class="since__stat">
-            <span class="since__number">600+</span>
+            <span class="since__number" data-counter>600+</span>
             <span class="since__label">сайтов разработали и продвинули</span>
           </li>
           <li class="since__stat">
-            <span class="since__number">150+</span>
+            <span class="since__number" data-counter>150+</span>
             <span class="since__label">клиентов доверили нам маркетинг</span>
           </li>
           <li class="since__stat">
-            <span class="since__number">72</span>
+            <span class="since__number" data-counter>72</span>
             <span class="since__label">интервью на федеральных каналах</span>
           </li>
           <li class="since__stat">
-            <span class="since__number">456</span>
+            <span class="since__number" data-counter>456</span>
             <span class="since__label">веб-студий обошли в премии «Маркетолог года 2022»</span>
           </li>
           <li class="since__stat">
-            <span class="since__number">30+</span>
+            <span class="since__number" data-counter>30+</span>
             <span class="since__label">клиник вывели в топ поиска</span>
           </li>
         </ul>
@@ -915,9 +1029,9 @@
         <p class="tube__views"><b>1 000 000+</b> просмотров набирают наши ролики на YouTube</p>
 
         <ul class="tube__list">
-          <li><button class="tube__video" type="button">ЕГЭ как рынок: кто зарабатывает на главном школьном экзамене</button></li>
-          <li><button class="tube__video" type="button">Баста и его бизнес: что на самом деле продаёт известное имя</button></li>
-          <li><button class="tube__video" type="button">Кино и рождаемость: что экран меняет в семье, а что нет</button></li>
+          <li><button class="tube__video" type="button" data-video>ЕГЭ как рынок: кто зарабатывает на главном школьном экзамене</button></li>
+          <li><button class="tube__video" type="button" data-video>Баста и его бизнес: что на самом деле продаёт известное имя</button></li>
+          <li><button class="tube__video" type="button" data-video>Кино и рождаемость: что экран меняет в семье, а что нет</button></li>
           
         </ul>
         
@@ -1084,8 +1198,8 @@
       <!-- Ссылки подвала -->
       <nav class="footer__nav" aria-label="Карта сайта">
         <div class="footer__column">
-          <h2 class="footer__title">Разработка</h2>
-          <ul class="footer__list">
+          <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-1" data-footer-toggle>Разработка</button></h2>
+          <ul class="footer__list" id="footer-list-1">
             <li><a href="#">Создание сайтов</a></li>
             <li><a href="#">Мобильные приложения</a></li>
             <li><a href="#">VR и AR</a></li>
@@ -1095,8 +1209,8 @@
         </div>
 
         <div class="footer__column">
-          <h2 class="footer__title">Продвижение и маркетинг</h2>
-          <ul class="footer__list">
+          <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-2" data-footer-toggle>Продвижение и маркетинг</button></h2>
+          <ul class="footer__list" id="footer-list-2">
             <li><a href="#">SEO-продвижение</a></li>
             <li><a href="#">Продвижение в нейросетях</a></li>
             <li><a href="#">Контекстная реклама</a></li>
@@ -1106,8 +1220,8 @@
           </ul>
         </div>
         <div class="footer__column">
-          <h2 class="footer__title">Поддержка</h2>
-          <ul class="footer__list">
+          <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-3" data-footer-toggle>Поддержка</button></h2>
+          <ul class="footer__list" id="footer-list-3">
             <li><a href="#">Техническая поддержка</a></li>
             <li><a href="#">Белые списки</a></li>
             <li><a href="#">Проверка на вирусы</a></li>
@@ -1116,8 +1230,8 @@
           </ul>
         </div>
         <div class="footer__column">
-          <h2 class="footer__title">Компания</h2>
-          <ul class="footer__list">
+          <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-4" data-footer-toggle>Компания</button></h2>
+          <ul class="footer__list" id="footer-list-4">
             <li><a href="#">Услуги</a></li>
             <li><a href="#">О нас</a></li>
             <li><a href="#">Кейсы</a></li>
@@ -1126,8 +1240,8 @@
           </ul>
         </div>
         <div class="footer__column">
-          <h2 class="footer__title">Полезное</h2>
-          <ul class="footer__list">
+          <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-5" data-footer-toggle>Полезное</button></h2>
+          <ul class="footer__list" id="footer-list-5">
             <li><a href="#">Цены</a></li>
             <li><a href="#">Отзывы</a></li>
             <li><a href="#">Новости IT</a></li>
@@ -1186,9 +1300,9 @@
   <button class="scroll-top" type="button" data-scroll-top aria-label="Наверх" hidden></button>
 
   <!-- Плашка cookie -->
-  <div class="cookie" role="region" aria-label="Файлы cookie" hidden>
+  <div class="cookie" data-cookie role="region" aria-label="Файлы cookie" hidden>
     <p class="cookie__text">Мы используем файлы cookie. Подробнее — в <a href="#">политике</a>.</p>
-    <button class="button" type="button">Принять</button>
+    <button class="button" type="button" data-cookie-accept>Принять</button>
   </div>
 </body>
 </html>

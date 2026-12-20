@@ -52,17 +52,61 @@
   }
 }
 
-// Лента: карточки в ряд. На телефоне листается пальцем со «щелчками».
+// Бегущая лента: два одинаковых списка подряд. Оба едут влево на свою ширину,
+// и в этот момент второй стоит ровно там, где начинался первый, — шва не видно.
 .portfolio__marquee {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  display: flex;
+  gap: 1rem;
+
+  // Наведение мышью ставит ленту на паузу, чтобы успеть нажать на карточку
+  &:hover .portfolio__track {
+    animation-play-state: paused;
+  }
+
+  // На телефоне без анимации: листаем пальцем, копия не нужна
+  @include media-down(md) {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+
+    .portfolio__track {
+      animation: none;
+    }
+
+    .portfolio__track[aria-hidden] {
+      display: none;
+    }
+  }
+
+  // Человек отключил анимации в системе — тоже листаем пальцем
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+
+    .portfolio__track {
+      animation: none;
+    }
+
+    .portfolio__track[aria-hidden] {
+      display: none;
+    }
+  }
 }
 
 .portfolio__track {
   display: flex;
+  flex-shrink: 0; // список не сжимается под ширину экрана
   gap: 1rem;
-  width: max-content; // ширина по содержимому, карточки не сжимаются
-  padding-inline: $gutter;
+  animation: marquee 60s linear infinite;
+
+  @include media-down(md) {
+    padding-inline: $gutter;
+  }
+}
+
+// -100% — ширина самого списка, 1rem — промежуток между двумя списками
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% - 1rem));
+  }
 }
 
 .result-card {

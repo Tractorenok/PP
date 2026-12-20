@@ -297,6 +297,16 @@ a {
   cursor: pointer;
 }
 
+.modal__video-title {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1rem;
+  color: #fff;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
 .scroll-top {
   position: fixed;
   right: 1rem;
@@ -582,6 +592,42 @@ a {
   margin-top: 0.75rem;
 }
 
+.footer__toggle {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+@media (max-width: 767.98px) {
+  .footer__toggle {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.5rem;
+    cursor: pointer;
+  }
+  .footer__toggle::after {
+    content: "+";
+  }
+  .footer__toggle[aria-expanded=true]::after {
+    content: "−";
+  }
+}
+
+@media (max-width: 767.98px) {
+  .footer__title {
+    margin-bottom: 0;
+  }
+  .footer__column:has([aria-expanded=false]) .footer__list {
+    display: none;
+  }
+  .footer__list {
+    padding-block: 0.5rem 1rem;
+  }
+}
 .hero {
   padding-block: 3rem 4rem;
   background: linear-gradient(#8ed8ff, #cdeeff);
@@ -919,17 +965,53 @@ a {
 }
 
 .portfolio__marquee {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  display: flex;
+  gap: 1rem;
+}
+.portfolio__marquee:hover .portfolio__track {
+  animation-play-state: paused;
+}
+@media (max-width: 767.98px) {
+  .portfolio__marquee {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .portfolio__marquee .portfolio__track {
+    animation: none;
+  }
+  .portfolio__marquee .portfolio__track[aria-hidden] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio__marquee {
+    overflow-x: auto;
+  }
+  .portfolio__marquee .portfolio__track {
+    animation: none;
+  }
+  .portfolio__marquee .portfolio__track[aria-hidden] {
+    display: none;
+  }
 }
 
 .portfolio__track {
   display: flex;
+  flex-shrink: 0;
   gap: 1rem;
-  width: max-content;
-  padding-inline: 12px;
+  animation: marquee 60s linear infinite;
+}
+@media (max-width: 767.98px) {
+  .portfolio__track {
+    padding-inline: 12px;
+  }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% - 1rem));
+  }
+}
 .result-card {
   display: grid;
   gap: 0.5rem;

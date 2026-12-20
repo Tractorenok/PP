@@ -101,3 +101,14 @@
   text-align: left;
   cursor: pointer;
 }
+
+// Пока нет ссылки на ролик, в окне видео — его название
+.modal__video-title {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1rem;
+  color: $c-white;
+  font-size: 1.5rem;
+  text-align: center;
+}

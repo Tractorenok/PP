@@ -64,3 +64,46 @@
   gap: 0.5rem 1.5rem;
   margin-top: 0.75rem;
 }
+
+// Кнопка-заголовок колонки: на широком экране выглядит как обычный заголовок
+.footer__toggle {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+
+  // На телефоне — переключатель со стрелкой, а список под ним свёрнут
+  @include media-down(md) {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.5rem;
+    cursor: pointer;
+
+    &::after {
+      content: "+";
+    }
+
+    &[aria-expanded="true"]::after {
+      content: "−";
+    }
+  }
+}
+
+@include media-down(md) {
+  .footer__title {
+    margin-bottom: 0;
+  }
+
+  // Список виден, только когда кнопка его колонки в состоянии «открыто»
+  .footer__column:has([aria-expanded="false"]) .footer__list {
+    display: none;
+  }
+
+  .footer__list {
+    padding-block: 0.5rem 1rem;
+  }
+}
