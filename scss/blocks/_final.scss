@@ -1,0 +1,64 @@
+// Финальная форма: красный фон, 4 поля в 2 колонки.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.final {
+  background: $bg-red;
+  color: $c-white;
+
+  .section__title {
+    color: $c-white;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+.final__text {
+  margin-block: 1rem 2rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.final__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  max-width: 760px;
+
+  @include media-down(md) {
+    grid-template-columns: 1fr;
+  }
+
+  .button,
+  .final__consent {
+    grid-column: 1 / -1;
+  }
+
+  // На красном фоне кнопка белая с красным текстом
+  .button {
+    background: $c-white;
+    color: $c-red;
+  }
+}
+
+// Подпись и поле обёрнуты в .final__field — это одна ячейка сетки
+.final__field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.final__label {
+  font-weight: 700;
+}
+
+.final__consent {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.final__check {
+  display: inline-block;
+  margin-top: 1.5rem;
+}

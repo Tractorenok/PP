@@ -1,0 +1,108 @@
+// Услуги: вкладки направлений и сетка карточек-ссылок в панели.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.tabs__list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+
+  @include media-down(xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  // На телефоне вкладки в одну строку, листаются пальцем
+  @include media-down(md) {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.tabs__tab {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 2px solid #dbe4ea;
+  border-radius: 12px;
+  background: $c-white;
+  text-align: left;
+  cursor: pointer;
+
+  @include media-down(md) {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+
+  // Выбранная вкладка: состояние берём из aria-selected, отдельный класс не нужен
+  &[aria-selected="true"] {
+    border-color: $c-red;
+    background: #fff4f4;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $c-red;
+    }
+  }
+}
+
+.tabs__tab-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: $c-heading;
+}
+
+.tabs__tab-sub {
+  font-size: 0.85rem;
+  color: $c-muted;
+}
+
+.services__intro {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  @include media-down(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-card {
+  display: flex;
+  align-items: flex-end;
+  min-height: 120px;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: #eef5fa;
+  color: $c-heading;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+
+  @media (hover: hover) {
+    &:hover {
+      background: #dcebf6;
+    }
+  }
+}
+
+.services__soon {
+  margin-top: 1.5rem;
+  color: $c-muted;
+  line-height: 1.5;
+}

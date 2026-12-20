@@ -1041,17 +1041,25 @@
         <form class="final__form" action="php/send.php" method="post">
           <input type="hidden" name="form_name" value="final">
 
-          <label class="final__label" for="final-product">Что вы продаёте?</label>
-          <input class="field" type="text" id="final-product" name="product" placeholder="Например, кухни" required>
+          <div class="final__field">
+            <label class="final__label" for="final-product">Что вы продаёте?</label>
+            <input class="field" type="text" id="final-product" name="product" placeholder="Например, кухни" required>
+          </div>
 
-          <label class="final__label" for="final-phone">Телефон</label>
-          <input class="field" type="tel" id="final-phone" name="phone" required>
+          <div class="final__field">
+            <label class="final__label" for="final-phone">Телефон</label>
+            <input class="field" type="tel" id="final-phone" name="phone" required>
+          </div>
 
-          <label class="final__label" for="final-name">Имя</label>
-          <input class="field" type="text" id="final-name" name="name">
+          <div class="final__field">
+            <label class="final__label" for="final-name">Имя</label>
+            <input class="field" type="text" id="final-name" name="name">
+          </div>
 
-          <label class="final__label" for="final-budget">Ваша цена за рекламу</label>
-          <input class="field" type="text" id="final-budget" name="budget" placeholder="Сколько готовы вложить">
+          <div class="final__field">
+            <label class="final__label" for="final-budget">Ваша цена за рекламу</label>
+            <input class="field" type="text" id="final-budget" name="budget" placeholder="Сколько готовы вложить">
+          </div>
 
           <button class="button" type="submit">Получить предложение</button>
           <p class="final__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>

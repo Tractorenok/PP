@@ -1,0 +1,89 @@
+// Портфолио: огромное «600», 4 цифры и лента карточек результатов.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.portfolio {
+  overflow: hidden; // лента шире экрана, лишнее прячем
+  background: $c-heading;
+  color: $c-white;
+}
+
+.portfolio__title {
+  margin-bottom: 1.5rem;
+  color: $c-white;
+  font-family: $font-display;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.portfolio__big {
+  display: block;
+  font-size: clamp(7rem, 18vw, 14rem);
+  font-weight: 800;
+  line-height: 0.85;
+  color: #ffd84f;
+}
+
+.portfolio__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-block: 3rem;
+
+  @include media-down(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portfolio__stat {
+  line-height: 1.4;
+  color: rgba($c-white, 0.8);
+
+  b {
+    display: block;
+    font-family: $font-display;
+    font-size: 3rem;
+    color: $c-white;
+  }
+}
+
+// Лента: карточки в ряд. На телефоне листается пальцем со «щелчками».
+.portfolio__marquee {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.portfolio__track {
+  display: flex;
+  gap: 1rem;
+  width: max-content; // ширина по содержимому, карточки не сжимаются
+  padding-inline: $gutter;
+}
+
+.result-card {
+  display: grid;
+  gap: 0.5rem;
+  width: 240px;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: $c-white;
+  color: $c-text;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.result-card__number {
+  font-family: $font-display;
+  font-size: 2.5rem;
+  color: $c-red;
+}
+
+.result-card__site {
+  color: $c-muted;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,72 @@
+// Процесс: синий фон, 6 шагов с номерами, «Взрыв продаж!».
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.process {
+  background: $bg-blue;
+  color: $c-white;
+
+  .section__title {
+    color: $c-white;
+  }
+
+  .section__subtitle {
+    color: rgba($c-white, 0.8);
+  }
+}
+
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  counter-reset: step; // счётчик для номеров шагов
+
+  @include media-down(xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.process__step {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: rgba($c-white, 0.1);
+  counter-increment: step;
+
+  // Номер шага рисует CSS-счётчик: 1, 2, 3...
+  &::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: #ffd84f;
+    color: $c-ink;
+    font-weight: 700;
+  }
+}
+
+.process__step-title {
+  margin-bottom: 0.5rem;
+  color: $c-white;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.process__step-text {
+  line-height: 1.4;
+  color: rgba($c-white, 0.85);
+}
+
+.process__boom {
+  margin-block: 2rem 1.5rem;
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: #ffd84f;
+}

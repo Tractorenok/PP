@@ -27,3 +27,16 @@
   font-weight: 800;
   line-height: 0.94;
 }
+// Под заголовком всегда отступ; если есть подзаголовок, он подтягивается ближе
+.section__title {
+  margin-bottom: 2rem;
+}
+
+.section__subtitle {
+  max-width: 60ch; // строка не длиннее ~60 символов, так легче читать
+  margin-top: -1rem;
+  margin-bottom: 2.5rem;
+  color: $c-muted;
+  font-size: 1.2rem; // 19.2px
+  line-height: 1.5; // 28.8px
+}

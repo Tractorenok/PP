@@ -1,0 +1,41 @@
+// Отзывы: рейтинг и карточки отзывов в 3 колонки.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.reviews__rating {
+  font-size: 1.25rem;
+
+  b {
+    font-family: $font-display;
+    font-size: 4rem;
+    color: $c-red;
+  }
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  @include media-down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reviews__item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #eef5fa;
+}
+
+.reviews__author {
+  font-weight: 700;
+}
+
+.reviews__date {
+  color: $c-muted;
+  font-size: 0.85rem;
+}

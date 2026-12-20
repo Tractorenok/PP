@@ -1,0 +1,123 @@
+// Первый экран: слева текст и форма, справа слон и кнопки каналов.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.hero {
+  padding-block: 3rem 4rem;
+  background: $bg-sky;
+}
+
+// Две колонки на широком экране, одна — на узком
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+
+  @include media-down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero__title {
+  font-size: 1.2rem; // 19.2px
+  font-weight: 700;
+  line-height: 1.35; // 25.9px
+}
+
+.hero__slogan {
+  margin-block: 0.5rem 1rem;
+  font-family: $font-display;
+  font-size: clamp(2.8rem, 5.2vw, 4.9rem);
+  font-weight: 800;
+  line-height: 0.94;
+  color: $c-red;
+}
+
+.hero__text {
+  max-width: 52ch;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+// Форма: два поля рядом, кнопка и согласие на всю ширину
+.hero__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  max-width: 560px;
+
+  // Подписи стоят в первой строке, поля — во второй
+  .hero__label {
+    grid-row: 1;
+  }
+
+  .field {
+    grid-row: 2;
+  }
+
+  .button,
+  .hero__consent {
+    grid-column: 1 / -1; // от первой до последней линии сетки
+  }
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr;
+
+    .hero__label,
+    .field {
+      grid-row: auto;
+    }
+  }
+}
+
+.hero__label {
+  font-weight: 700;
+}
+
+.hero__consent {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: $c-muted;
+
+  a {
+    color: inherit; // красная ссылка на голубом фоне читается плохо
+  }
+}
+
+// Справа: место под иллюстрацию слона (заглушка), табличка и каналы
+.hero__game {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 360px;
+  padding: 2rem 1rem;
+  border-radius: 24px;
+  background: rgba($c-white, 0.45);
+  text-align: center;
+}
+
+.hero__sign {
+  align-self: center;
+  padding: 1rem 1.5rem;
+  border: 3px solid $c-ink;
+  border-radius: 8px;
+  background: $c-white;
+  font-family: $font-display;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: $c-ink;
+  transform: rotate(-4deg); // табличка висит чуть криво
+}
+
+.hero__hint {
+  font-weight: 700;
+  color: $c-muted;
+}
+
+.hero__channels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}

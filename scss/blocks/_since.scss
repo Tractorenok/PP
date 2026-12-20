@@ -1,0 +1,61 @@
+// «С 2010 года»: синий фон, крупный заголовок, 5 цифр.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.since {
+  background: $bg-blue;
+  color: $c-white;
+}
+
+.since__title {
+  margin-bottom: 1.5rem;
+  color: $c-white;
+}
+
+.since__title-top {
+  display: block;
+  font-size: 1.5rem;
+}
+
+.since__title-big {
+  display: block;
+  font-family: $font-display;
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.since__text {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  color: rgba($c-white, 0.85);
+}
+
+.since__stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+
+  @include media-down(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.since__number {
+  display: block;
+  font-family: $font-display;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  color: #ffd84f;
+}
+
+.since__label {
+  line-height: 1.4;
+  color: rgba($c-white, 0.85);
+}
