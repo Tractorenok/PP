@@ -89,11 +89,11 @@
 }
 
 .process__boom {
-  opacity: 0.3;
-  transition: opacity 0.3s, transform 0.3s;
+  color: $c-white;
+  transition: color 0.3s, transform 0.3s;
 }
 
 .process.is-done .process__boom {
-  opacity: 1;
+  color: #ffd84f;
   transform: scale(1.15);
 }
