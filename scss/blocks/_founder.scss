@@ -1,0 +1,48 @@
+// Слово основателя: «видеозвонок» слева, письмо справа.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.founder .container {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2rem;
+
+  .section__title {
+    grid-column: 1 / -1;
+  }
+
+  @include media-down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.founder__call {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 360px;
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient($c-ink, $c-heading);
+  color: $c-white;
+
+  .button {
+    background: #2fb84f; // зелёная кнопка «ответить», как у телефона
+  }
+}
+
+.founder__name {
+  font-size: 1.4rem;
+}
+
+.founder__letter {
+  display: grid;
+  gap: 1rem;
+  line-height: 1.6;
+}
+
+.founder__greeting {
+  font-size: 1.3rem;
+  font-weight: 700;
+}

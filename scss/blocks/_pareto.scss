@@ -1,0 +1,26 @@
+// «20% источников дают 80% дохода»: красный фон.
+@use "../abstracts/variables" as *;
+
+.pareto {
+  background: $bg-red;
+  color: $c-white;
+
+  .button {
+    background: $c-white;
+    color: $c-red;
+  }
+}
+
+.pareto__title {
+  margin-bottom: 1rem;
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 5.2vw, 4.6875rem);
+  font-weight: 800;
+  line-height: 0.94;
+  color: $c-white;
+}
+
+.pareto__text {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}

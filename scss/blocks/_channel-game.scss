@@ -1,0 +1,76 @@
+// Игра «Какая реклама приведёт клиента?»: голубой фон, три экрана.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.channel-game {
+  background: $bg-light-blue;
+}
+
+.channel-game__start,
+.channel-game__play,
+.channel-game__result {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding: 2rem;
+  border-radius: 24px;
+  background: $c-white;
+  text-align: center;
+}
+
+.channel-game__lead {
+  font-size: 1.5rem;
+}
+
+.channel-game__rules {
+  max-width: 50ch;
+  line-height: 1.5;
+}
+
+.channel-game__score,
+.channel-game__timer {
+  color: $c-muted;
+}
+
+.channel-game__question {
+  min-height: 3em;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.channel-game__answers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 600px;
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.channel-game__answer {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid $c-ink;
+  border-radius: 10px;
+  background: $c-white;
+  color: $c-ink;
+  font-weight: 700;
+  box-shadow: 0 4px 0 $c-ink;
+  cursor: pointer;
+
+  &.is-right {
+    background: #c9f2c9;
+  }
+
+  &.is-wrong {
+    background: #ffd6d6;
+  }
+}
+
+.channel-game__result-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+}

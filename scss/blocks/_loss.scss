@@ -1,0 +1,63 @@
+// «90% компаний теряют миллионы»: жёлтый фон, огромные проценты.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.loss {
+  background: $bg-yellow;
+
+  .button {
+    margin: 0 0.75rem 0.75rem 0;
+  }
+}
+
+.loss__title {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.loss__percent {
+  font-family: $font-display;
+  font-size: clamp(7rem, 20vw, 13rem);
+  font-weight: 800;
+  line-height: 0.8;
+  color: $c-red;
+}
+
+.loss__title-text {
+  max-width: 24ch;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.loss__text {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.loss__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+
+  @include media-down(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.loss__stat {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba($c-white, 0.6);
+  line-height: 1.4;
+
+  b {
+    display: block;
+    font-family: $font-display;
+    font-size: 3.5rem;
+    color: $c-ink;
+  }
+}

@@ -1,0 +1,30 @@
+// Книга: текст и аудиоплеер.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.book {
+  background: $bg-light-blue;
+}
+
+.book__content {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 720px;
+}
+
+.book__text {
+  line-height: 1.6;
+}
+
+.book__listen {
+  font-weight: 700;
+}
+
+.book__audio {
+  width: 100%;
+}
+
+.book__gift {
+  color: $c-muted;
+}

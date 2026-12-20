@@ -1,0 +1,29 @@
+// Награды: три карточки.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.awards__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @include media-down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.awards__item {
+  padding: 2rem;
+  border-radius: 20px;
+  background: linear-gradient(#fff6d6, #ffe9a0);
+}
+
+.awards__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.awards__text {
+  line-height: 1.5;
+}

@@ -1,0 +1,128 @@
+// «А мы нормальные!»: карточка с кнопкой «Дать рубль!» и силомер.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.fair {
+  // Цирковые лучи: конический градиент из красных и жёлтых секторов
+  background: repeating-conic-gradient(from 0deg at 50% 100%, $c-red 0deg 10deg, #ffcb2e 10deg 20deg);
+}
+
+.fair__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+
+  @include media-down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fair__card {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 2rem;
+  border-radius: 24px;
+  background: $c-white;
+}
+
+.fair__title {
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.fair__title-accent {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: $c-red;
+}
+
+.fair__text {
+  line-height: 1.5;
+}
+
+.fair__coin-button {
+  min-height: 64px;
+  padding: 0.75rem 2rem;
+  border: 3px solid $c-ink;
+  border-radius: 12px;
+  background: #ffd84f;
+  color: $c-ink;
+  font-size: 1.4rem;
+  font-weight: 800;
+  box-shadow: 0 5px 0 $c-ink;
+  cursor: pointer;
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 $c-ink;
+  }
+}
+
+.fair__status {
+  color: $c-muted;
+}
+
+.fair__music {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border: 2px solid $c-ink;
+  border-radius: 50%;
+  background: $c-white;
+  cursor: pointer;
+
+  // Нота символом из шрифта
+  &::before {
+    content: "♪";
+    font-size: 1.2rem;
+  }
+
+  &[aria-pressed="true"] {
+    background: #ffd84f;
+  }
+}
+
+.fair__scene {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.fair__bubble {
+  padding: 0.75rem 1.25rem;
+  border-radius: 16px;
+  background: $c-white;
+  font-weight: 700;
+}
+
+// Силомер: столбик из 4 делений, нижнее — первое
+.fair__meter {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 160px;
+  border: 3px solid $c-ink;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $c-white;
+
+  li {
+    padding: 0.9rem;
+    border-top: 1px solid #dbe4ea;
+    text-align: center;
+    font-weight: 700;
+    transition: background 0.2s;
+
+    // Деление «зажигает» JS классом is-lit
+    &.is-lit {
+      background: #ffd84f;
+    }
+  }
+}

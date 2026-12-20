@@ -1,0 +1,22 @@
+// Плашка cookie внизу экрана.
+@use "../abstracts/variables" as *;
+
+.cookie {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 95;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: $c-white;
+  box-shadow: 0 8px 32px rgba($c-ink, 0.25);
+  line-height: 1.4;
+}

@@ -1,0 +1,120 @@
+// Калькулятор: индикатор шагов и три шага формы.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.calc__progress {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  counter-reset: calc;
+}
+
+.calc__progress-item {
+  flex: 1;
+  padding: 0.75rem;
+  border-bottom: 4px solid #dbe4ea;
+  color: $c-muted;
+  font-weight: 700;
+  counter-increment: calc;
+
+  &::before {
+    content: counter(calc) ". ";
+  }
+
+  // Текущий шаг: JS ставит aria-current="step"
+  &[aria-current="step"] {
+    border-color: $c-red;
+    color: $c-heading;
+  }
+}
+
+.calc__step {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  .button {
+    justify-self: start;
+  }
+}
+
+.calc__question {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $c-heading;
+}
+
+.calc__options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+
+  @include media-down(lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid #dbe4ea;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:has(:checked) {
+    border-color: $c-red;
+    background: #fff4f4;
+  }
+}
+
+.calc__label {
+  font-weight: 700;
+}
+
+.calc__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #dbe4ea;
+  border-radius: 8px;
+}
+
+.calc__group-title {
+  float: left; // так legend встаёт в строку с вариантами, а не на рамку
+  min-width: 12rem;
+  font-weight: 700;
+}
+
+.calc__hint,
+.calc__note,
+.calc__consent {
+  color: $c-muted;
+  line-height: 1.4;
+}
+
+.calc__consent {
+  font-size: 0.8rem;
+}
+
+.calc__price {
+  font-size: 1.5rem;
+}
+
+.calc__price-value {
+  font-family: $font-display;
+  font-size: 4rem;
+  font-weight: 800;
+  color: $c-red;
+}

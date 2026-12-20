@@ -1,0 +1,80 @@
+// Проекты: горизонтальный аккордеон. Открытая карточка широкая,
+// закрытые — узкие полосы с вертикальной подписью. Ниже 992px — обычный вертикальный.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.cases__list {
+  display: flex;
+  gap: 0.75rem;
+  min-height: 420px;
+
+  @include media-down(lg) {
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+.cases__item {
+  display: flex;
+  flex: 0 0 72px; // закрытая карточка — полоса 72px
+  overflow: hidden;
+  border-radius: 20px;
+  background: $c-heading;
+  color: $c-white;
+  transition: flex-grow 0.4s;
+
+  // :has — «у которого внутри есть». Открытая карточка занимает всё свободное место.
+  &:has([aria-expanded="true"]) {
+    flex-grow: 1;
+  }
+
+  @include media-down(lg) {
+    flex: none;
+    flex-direction: column;
+  }
+}
+
+.cases__toggle {
+  flex: 0 0 72px;
+  padding: 1rem;
+  border: none;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  writing-mode: vertical-rl; // подпись снизу вверх
+  transform: rotate(180deg);
+
+  @include media-down(lg) {
+    writing-mode: horizontal-tb;
+    transform: none;
+    text-align: left;
+  }
+}
+
+.cases__content {
+  display: grid;
+  align-content: end;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.cases__title {
+  color: $c-white;
+}
+
+.cases__text {
+  max-width: 50ch;
+  line-height: 1.5;
+}
+
+.cases__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .button--outline {
+    color: $c-white;
+  }
+}

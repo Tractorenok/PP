@@ -1,0 +1,21 @@
+// «2027 — все закрываются!»: тёмный фон.
+@use "../abstracts/variables" as *;
+
+.run {
+  background: $c-heading;
+  color: $c-white;
+}
+
+.run__title {
+  margin-bottom: 1rem;
+  font-family: $font-display;
+  font-size: clamp(2.5rem, 5.2vw, 4.6875rem);
+  font-weight: 800;
+  line-height: 0.94;
+  color: #ffd84f;
+}
+
+.run__text {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}

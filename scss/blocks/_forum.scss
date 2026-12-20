@@ -1,0 +1,26 @@
+// Форумы: текст и карточка статьи.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.forum__text {
+  max-width: 60ch;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.forum__article {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 560px;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #eef5fa;
+  color: $c-text;
+  text-decoration: none;
+}
+
+.forum__article-title {
+  font-size: 1.4rem;
+  color: $c-heading;
+}

@@ -1,0 +1,85 @@
+// Колесо скидок: жёлтый фон, колесо слева, форма справа.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.wheel {
+  background: $bg-yellow;
+}
+
+.wheel__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+
+  @include media-down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Колесо из 10 секторов: каждый 36°, цвета чередуются
+.wheel__disk {
+  display: grid;
+  place-items: center;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 8px solid $c-ink;
+  border-radius: 50%;
+  background: repeating-conic-gradient($c-red 0deg 36deg, $c-white 36deg 72deg);
+  transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1); // быстро, потом медленно
+}
+
+.wheel__spin {
+  width: 96px;
+  height: 96px;
+  border: 4px solid $c-ink;
+  border-radius: 50%;
+  background: #ffd84f;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wheel__text {
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.wheel__form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 480px;
+}
+
+.wheel__label {
+  font-weight: 700;
+}
+
+.wheel__consent {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: $c-muted;
+
+  a {
+    color: inherit;
+  }
+}
+
+.wheel__result {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.wheel__prizes {
+  margin-top: 1.5rem;
+
+  summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  ul {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+}

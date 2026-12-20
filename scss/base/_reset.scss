@@ -47,3 +47,26 @@ textarea,
 select {
   font: inherit;
 }
+
+// Плавная прокрутка к якорям — только если человек не просил убрать анимации
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+// Просили убрать анимации (настройка ОС) — почти мгновенные переходы
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Атрибут hidden прячет элемент всегда, даже если в стилях у него display: grid или flex
+[hidden] {
+  display: none !important;
+}
