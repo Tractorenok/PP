@@ -1,0 +1,217 @@
+// Шапка: логотип, меню, город, телефон, кнопка звонка.
+// Ниже 1200px меню прячется в бургер.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.header {
+  // sticky: шапка едет вместе со страницей и прилипает к верху экрана
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: $c-white;
+  transition: box-shadow 0.2s;
+
+  // Класс ставит JS, когда страницу прокрутили
+  &.is-scrolled {
+    box-shadow: 0 2px 12px rgba($c-ink, 0.15);
+  }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 80px;
+  transition: min-height 0.2s;
+
+  .is-scrolled & {
+    min-height: 62px;
+  }
+}
+
+.header__logo {
+  margin-right: auto; // отодвигает всё остальное вправо
+  font-family: $font-display;
+  font-size: 2rem;
+  font-weight: 800;
+  color: $c-red;
+  text-decoration: none;
+}
+
+// Бургер виден только ниже 1200px
+.header__burger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  @include media-down(xl) {
+    display: block;
+    order: 10; // в самый конец строки
+  }
+}
+
+// Три полоски: средняя — сам span, верхняя и нижняя — ::before и ::after
+.header__burger-line,
+.header__burger-line::before,
+.header__burger-line::after {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 2px;
+  background: $c-heading;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.header__burger-line {
+  top: 21px;
+
+  &::before,
+  &::after {
+    content: "";
+    left: 0;
+  }
+
+  &::before {
+    top: -8px;
+  }
+
+  &::after {
+    top: 8px;
+  }
+}
+
+// Открытое меню: полоски складываются в крестик
+.header__burger[aria-expanded="true"] .header__burger-line {
+  background: transparent;
+
+  &::before {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  &::after {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+.header__nav {
+  @include media-down(xl) {
+    // На узком экране меню — выпадающая панель под шапкой
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: 1rem $gutter 1.5rem;
+    background: $c-white;
+    box-shadow: 0 12px 24px rgba($c-ink, 0.15);
+
+    &.is-open {
+      display: block;
+    }
+  }
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+
+  @include media-down(xl) {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+.menu__item {
+  position: relative;
+}
+
+.menu__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  color: $c-text;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      color: $c-red;
+    }
+  }
+}
+
+.menu__badge {
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background: $c-red;
+  color: $c-white;
+  font-size: 0.7rem;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  padding: 0.5rem 0;
+  border-radius: 8px;
+  background: $c-white;
+  box-shadow: 0 8px 24px rgba($c-ink, 0.2);
+
+  &.is-open {
+    display: block;
+  }
+
+  @include media-down(xl) {
+    position: static;
+    box-shadow: none;
+    padding: 0 0 0 1rem;
+  }
+}
+
+.submenu__link {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: $c-text;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      color: $c-red;
+    }
+  }
+}
+
+.header__city {
+  border: none;
+  background: none;
+  color: $c-muted;
+  cursor: pointer;
+
+  @include media-down(md) {
+    display: none;
+  }
+}
+
+.header__phone {
+  color: $c-heading;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @include media-down(sm) {
+    display: none;
+  }
+}

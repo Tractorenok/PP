@@ -13,23 +13,26 @@
 
   <!-- Стили -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Скрипты: type="module" сам откладывает запуск до готовой страницы -->
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <!-- Шапка -->
-  <header class="header">
+  <header class="header" data-header>
     <div class="header__inner container">
       <a class="header__logo" href="/" aria-label="РостСайт — на главную">РостСайт</a>
 
       <!-- Бургер меню -->
-      <button class="header__burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+      <button class="header__burger" data-burger type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
         <span class="header__burger-line"></span>
       </button>
 
       <!-- Меню -->
-      <nav class="header__nav" id="main-nav" aria-label="Главное меню">
+      <nav class="header__nav" data-nav id="main-nav" aria-label="Главное меню">
         <ul class="menu">
           <li class="menu__item">
-            <button class="menu__link" type="button" aria-expanded="false" aria-controls="submenu-services">Услуги</button>
+            <button class="menu__link" type="button" data-submenu-toggle aria-expanded="false" aria-controls="submenu-services">Услуги</button>
             <ul class="submenu" id="submenu-services">
               <li><a class="submenu__link" href="#">IT-решения</a></li>
               <li><a class="submenu__link" href="#">Продвижение</a></li>
@@ -48,9 +51,9 @@
         </ul>
       </nav>
 
-      <button class="header__city" type="button">Москва</button>
+      <button class="header__city" type="button" data-modal="modal-city">Москва</button>
       <a class="header__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
-      <button class="button button--header" type="button">Заказать звонок</button>
+      <button class="button button--header" type="button" data-modal="modal-callback">Заказать звонок</button>
     </div>
   </header>
 
@@ -204,7 +207,7 @@
         </h2>
         <p class="loss__text">По статистике РОСТСАЙТ, они не знают, как получать много заявок из интернета. Их клиенты уходят к тем, кто знает.</p>
         <a class="button" href="#">Проверить мой сайт</a>
-        <button class="button button--outline" type="button">Хочу в 10%</button>
+        <button class="button button--outline" type="button" data-modal="modal-callback">Хочу в 10%</button>
 
         <ul class="loss__stats">
           <li class="loss__stat"><b>50%</b> даже не представляют возможностей интернет-рекламы</li>
@@ -425,7 +428,7 @@
           <p class="fair__text"><b>За каждый рубль отработаем как надо!</b></p>
 
           <button class="fair__coin-button" type="button">Дать рубль!</button>
-          <button class="button button--outline" type="button">Обсудить проект</button>
+          <button class="button button--outline" type="button" data-modal="modal-callback">Обсудить проект</button>
 
           <p class="fair__status" aria-live="polite">Жмите быстро до «Как надо!»</p>
 
@@ -491,7 +494,7 @@
         </ul>
 
         <a class="button button--outline" href="#">Смотреть все</a>
-        <button class="button" type="button">Хотите так же?</button>
+        <button class="button" type="button" data-modal="modal-callback">Хотите так же?</button>
       </div>
     </section>
     <!-- Портфолио -->
@@ -662,7 +665,7 @@
           </li>
         </ol>
 
-        <button class="button" type="button">Провести мозговой штурм</button>
+        <button class="button" type="button" data-modal="modal-callback">Провести мозговой штурм</button>
         <a class="storm__more" href="#">Подробнее о мозговом штурме</a>
         <p class="storm__place">Проводим офлайн, онлайн или в башне «Федерация», Москва-Сити</p>
         <!-- Формула УАУ-эффекта -->
@@ -682,7 +685,7 @@
       <div class="container">
         <h2 class="pareto__title">20% рекламных источников дают 80% дохода</h2>
         <p class="pareto__text">Найдём эти каналы и прокачаем именно их.</p>
-        <button class="button" type="button">Найти мои 20%</button>
+        <button class="button" type="button" data-modal="modal-callback">Найти мои 20%</button>
       </div>
     </section>
     <!-- Награды -->
@@ -744,7 +747,7 @@
     <!-- Слово основателя -->
     <section class="founder section">
       <div class="container">
-        <h2 class="section__title">Словода д основателя</h2>
+        <h2 class="section__title">Слово основателя</h2>
 
         <div class="founder__call">
           <p class="founder__name"><b>Владимир Кривов</b></p>
@@ -762,7 +765,7 @@
       <div class="container">
         <h2 class="run__title">2027 – все закрываются! Кризис! Нужно бежать!</h2>
         <p class="run__text">Решим любую задачу за самые сжатые сроки!</p>
-        <button class="button" type="button">Побежали</button>
+        <button class="button" type="button" data-modal="modal-callback">Побежали</button>
       </div>
     </section>
     <!-- Команда -->
@@ -809,7 +812,7 @@
           <span class="since__title-big">с 2010 года</span>
         </h2>
         <p class="since__text">Сайты, SEO, контекстную рекламу, SMM и PR делает одна команда. О маркетинге нас расспрашивают федеральные каналы, а книгу основателя издал «ЭКСМО».</p>
-        <button class="button" type="button">Обсудить проект</button>
+        <button class="button" type="button" data-modal="modal-callback">Обсудить проект</button>
         <ul class="since__stats">
           <li class="since__stat">
             <span class="since__number">600+</span>
@@ -957,7 +960,7 @@
           <h2 class="section__title">Вы разыгрываете тендер?</h2>
           <p class="tender__text">Подготовим к тендеру: составим техническое задание, которое работает на вас.</p>
           <p class="tender__text">Опишем требования так, чтобы к участию подключились только компетентные подрядчики, а случайные и слабые отсеялись сами. Чёткое техническое задание задаёт правила игры, экономит бюджет и время – и заметно повышает шансы, что тендер завершится в вашу пользу.</p>
-          <button class="button" type="button">Оставить заявку</button>
+          <button class="button" type="button" data-modal="modal-callback">Оставить заявку</button>
         </div>
 
         <!-- Сравнение -->
@@ -1068,7 +1071,7 @@
         <p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
         <p><a href="mailto:info@example.com">info@example.com</a></p>
       </address>
-      <button class="button" type="button">Заказать звонок</button>
+      <button class="button" type="button" data-modal="modal-callback">Заказать звонок</button>
 
       <!-- Ссылки подвала -->
       <nav class="footer__nav" aria-label="Карта сайта">
@@ -1140,7 +1143,7 @@
 
   <!-- Окно: заказать звонок -->
   <dialog class="modal" id="modal-callback" aria-labelledby="modal-callback-title">
-    <button class="modal__close" type="button" aria-label="Закрыть"></button>
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
     <h2 class="modal__title" id="modal-callback-title">Заказать звонок</h2>
     <form class="modal__form" action="php/send.php" method="post">
       <input type="hidden" name="form_name" value="callback">
@@ -1155,7 +1158,7 @@
 
   <!-- Окно: выбор города -->
   <dialog class="modal" id="modal-city" aria-labelledby="modal-city-title">
-    <button class="modal__close" type="button" aria-label="Закрыть"></button>
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
     <h2 class="modal__title" id="modal-city-title">Выберите город</h2>
     <ul class="modal__cities">
       <li><button class="modal__city" type="button">Москва</button></li>
@@ -1167,12 +1170,12 @@
 
   <!-- Окно: видео -->
   <dialog class="modal modal--video" id="modal-video" aria-label="Видео">
-    <button class="modal__close" type="button" aria-label="Закрыть"></button>
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"></button>
     <div class="modal__video"></div>
   </dialog>
 
   <!-- Кнопка наверх -->
-  <button class="scroll-top" type="button" aria-label="Наверх" hidden></button>
+  <button class="scroll-top" type="button" data-scroll-top aria-label="Наверх" hidden></button>
 
   <!-- Плашка cookie -->
   <div class="cookie" role="region" aria-label="Файлы cookie" hidden>

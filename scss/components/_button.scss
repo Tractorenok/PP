@@ -15,3 +15,45 @@
   text-decoration: none;
   cursor: pointer;
 }
+
+// Наведение только там, где есть мышь: на телефоне hover «залипает»
+@media (hover: hover) {
+  .button:hover {
+    filter: brightness(1.1);
+  }
+}
+
+// Кнопка в шапке: ярче, ниже и круглее основной
+.button--header {
+  min-height: 44px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 12px;
+  background: $c-red-cta;
+  font-size: 1rem;
+}
+
+// Второстепенная кнопка: прозрачная с рамкой
+.button--outline {
+  border: 2px solid currentColor;
+  background: transparent;
+  color: $c-red;
+}
+
+// «Объёмная» кнопка каналов: тень снизу как у клавиши
+.button--channel {
+  min-height: 56px;
+  border: 2px solid $c-ink;
+  border-radius: 9.6px;
+  background: $c-white;
+  color: $c-ink;
+  font-size: 1.05rem;
+  box-shadow: 0 4.8px 0 $c-ink;
+  transition: transform 0.1s, box-shadow 0.1s;
+
+  // При нажатии кнопка опускается, тень уменьшается
+  &:active,
+  &.is-active {
+    transform: translateY(3px);
+    box-shadow: 0 1.8px 0 $c-ink;
+  }
+}

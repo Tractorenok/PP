@@ -1,0 +1,103 @@
+// Модальные окна на теге <dialog>. Открывает и закрывает modal.js.
+@use "../abstracts/variables" as *;
+
+.modal {
+  width: min(480px, 100% - 2 * $gutter);
+  padding: 2.5rem 2rem 2rem;
+  border: none;
+  border-radius: 16px;
+
+  // Затемнение фона под окном — псевдоэлемент самого <dialog>
+  &::backdrop {
+    background: rgba($c-heading, 0.6);
+  }
+}
+
+.modal--video {
+  width: min(960px, 100% - 2 * $gutter);
+  padding: 2.5rem 0.5rem 0.5rem;
+  background: #000;
+}
+
+.modal__video {
+  aspect-ratio: 16 / 9;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+// Крестик из двух повёрнутых полосок
+.modal__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 8px;
+    width: 20px;
+    height: 2px;
+    background: $c-muted;
+  }
+
+  &::before {
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+
+  .modal--video &::before,
+  .modal--video &::after {
+    background: $c-white;
+  }
+}
+
+.modal__title {
+  margin-bottom: 1.25rem;
+  font-family: $font-display;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.modal__form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.modal__label {
+  font-weight: 700;
+}
+
+.modal__consent {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: $c-muted;
+}
+
+.modal__cities {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.modal__city {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid $c-input-border;
+  border-radius: 8px;
+  background: $c-white;
+  text-align: left;
+  cursor: pointer;
+}

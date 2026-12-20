@@ -1,0 +1,66 @@
+// Подвал: контакты, 5 колонок ссылок, реквизиты.
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.footer {
+  padding-block: 4rem 2rem;
+  background: $c-heading;
+  color: rgba($c-white, 0.85);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        color: $c-white;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.footer__contacts {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-style: normal; // <address> по умолчанию курсивный
+  line-height: 1.5;
+}
+
+// Колонки: сколько поместится, но не уже 180px
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-block: 3rem;
+
+  @include media-down(md) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.footer__title {
+  margin-bottom: 1rem;
+  color: $c-white;
+  font-size: 1.1rem;
+}
+
+.footer__list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.footer__bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba($c-white, 0.2);
+  font-size: 0.85rem;
+}
+
+.footer__docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+}
