@@ -3,8 +3,14 @@
 @use "../abstracts/mixins" as *;
 
 .hero {
-  padding-block: 3rem 4rem;
-  background: $bg-sky;
+  padding-block: 6rem 4rem;
+  // картинки идут слоями: первая сверху, небо в самом низу
+  background:
+    url("../img/flags.svg") 0 0 repeat-x,
+    url("../img/cloud.svg") 3% 90px / 150px no-repeat,
+    url("../img/cloud.svg") 50% 130px / 190px no-repeat,
+    url("../img/hills.svg") center bottom / max(100%, 1100px) auto no-repeat,
+    $bg-sky;
 }
 
 .hero__inner {
@@ -89,29 +95,47 @@
   display: grid;
   justify-items: center;
   gap: 1rem;
-  min-height: 360px;
-  padding: 2rem 1rem;
-  border-radius: 24px;
-  background: rgba($c-white, 0.45);
   text-align: center;
 }
 
+// за слоном солнце
+.hero__scene {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: radial-gradient(circle, #ffd84f 0 48%, rgba(#ffd84f, 0.4) 49% 56%, transparent 57%);
+}
+
+.hero__elephant {
+  position: relative; // чтобы хобот был поверх таблички
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero__sign {
-  align-self: center;
-  padding: 1rem 1.5rem;
+  position: absolute;
+  top: 56%;
+  left: 0;
+  max-width: 38%;
+  padding: 0.75rem 1rem;
   border: 3px solid $c-ink;
   border-radius: 8px;
   background: $c-white;
   font-family: $font-display;
-  font-size: 2.5rem;
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
   font-weight: 800;
+  line-height: 1;
   color: $c-ink;
   transform: rotate(-4deg);
 }
 
 .hero__hint {
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  background: $c-white;
   font-weight: 700;
-  color: $c-muted;
+  color: $c-ink;
 }
 
 .hero__channels {

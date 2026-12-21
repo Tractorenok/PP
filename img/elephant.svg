@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400">
+  <!-- тень -->
+  <ellipse cx="320" cy="376" rx="165" ry="13" fill="#17324a" opacity=".2"/>
+  <!-- хвост -->
+  <path d="M452 175c32 14 30 52 22 82" fill="none" stroke="#7f95a5" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="473" cy="262" r="10" fill="#17324a"/>
+  <!-- дальние ноги -->
+  <rect x="246" y="240" width="54" height="130" rx="16" fill="#7f95a5"/>
+  <rect x="372" y="240" width="54" height="130" rx="16" fill="#7f95a5"/>
+  <!-- тело -->
+  <ellipse cx="325" cy="190" rx="142" ry="104" fill="#9db1bf"/>
+  <!-- ближние ноги -->
+  <rect x="202" y="225" width="60" height="150" rx="18" fill="#9db1bf"/>
+  <rect x="402" y="205" width="60" height="170" rx="18" fill="#9db1bf"/>
+  <!-- ногти -->
+  <g fill="#e8eef2">
+    <circle cx="216" cy="367" r="7"/><circle cx="232" cy="367" r="7"/><circle cx="248" cy="367" r="7"/>
+    <circle cx="416" cy="367" r="7"/><circle cx="432" cy="367" r="7"/><circle cx="448" cy="367" r="7"/>
+  </g>
+  <!-- попона -->
+  <path d="M286 90q60-14 118 14l10 118q-70 18-136 0z" fill="#d92b2b"/>
+  <path d="M278 222q66 18 136 0l1 14q-70 18-138 0z" fill="#ffcb2e"/>
+  <path d="M346 126l11 23 25 3-18 18 4 25-22-12-22 12 4-25-18-18 25-3z" fill="#fff"/>
+  <!-- голова и хобот -->
+  <circle cx="165" cy="135" r="80" fill="#9db1bf"/>
+  <path d="M108 160C92 214 72 232 30 214" fill="none" stroke="#9db1bf" stroke-width="38" stroke-linecap="round"/>
+  <path d="M83 192l22 12M66 208l14 18M46 210l3 21" stroke="#7f95a5" stroke-width="4" stroke-linecap="round"/>
+  <!-- бивень и рот -->
+  <path d="M128 188q-8 32-36 40 34 4 58-30z" fill="#fff"/>
+  <path d="M150 196q18 8 32-6" fill="none" stroke="#17324a" stroke-width="4" stroke-linecap="round"/>
+  <!-- ухо -->
+  <ellipse cx="226" cy="138" rx="50" ry="66" fill="#7f95a5"/>
+  <ellipse cx="228" cy="142" rx="34" ry="49" fill="#f2b3ad"/>
+  <!-- глаз, бровь, щека, чубчик -->
+  <circle cx="134" cy="122" r="14" fill="#fff"/>
+  <circle cx="130" cy="124" r="7" fill="#17324a"/>
+  <path d="M118 98q14-10 28-2M160 56q-4-22-18-26M166 55q4-20 18-26" fill="none" stroke="#17324a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="158" cy="162" r="12" fill="#f2b3ad"/>
+</svg>
