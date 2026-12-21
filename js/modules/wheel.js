@@ -3,7 +3,7 @@ export function initWheel() {
   const disk = document.querySelector('.wheel__disk');
   if (!disk) return;
 
-  const button = disk.querySelector('.wheel__spin');
+  const button = document.querySelector('.wheel__spin');
   const prizeInput = document.querySelector('.wheel__form input[name="prize"]');
   const result = document.querySelector('.wheel__result');
 
@@ -22,8 +22,8 @@ export function initWheel() {
 
   button.addEventListener('click', () => {
     const index = Math.floor(Math.random() * prizes.length);
-    // 5 полных оборотов + поворот до нужного сектора (сектор = 36 градусов)
-    const angle = 360 * 5 + index * 36;
+    // 5 полных оборотов, потом середина нужного сектора встаёт под стрелку (сектор = 36 градусов)
+    const angle = 360 * 5 - (index * 36 + 18);
 
     button.disabled = true;
     disk.style.transform = `rotate(${angle}deg)`;

@@ -55,7 +55,13 @@
 }
 
 .storm__more {
+  display: inline-block;
+  margin-top: 0.75rem;
   margin-left: 1.5rem;
+
+  @include media-down(sm) {
+    margin-left: 0;
+  }
 }
 
 .storm__place {

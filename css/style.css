@@ -145,6 +145,11 @@ a {
   white-space: nowrap;
 }
 
+.section,
+.footer {
+  scroll-margin-top: 60px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -490,14 +495,6 @@ a {
   .menu__link:hover {
     color: #d92b2b;
   }
-}
-
-.menu__badge {
-  padding: 0.1rem 0.4rem;
-  border-radius: 6px;
-  background: #d92b2b;
-  color: #fff;
-  font-size: 0.7rem;
 }
 
 .submenu {
@@ -1153,7 +1150,14 @@ a {
 }
 
 .storm__more {
+  display: inline-block;
+  margin-top: 0.75rem;
   margin-left: 1.5rem;
+}
+@media (max-width: 575.98px) {
+  .storm__more {
+    margin-left: 0;
+  }
 }
 
 .storm__place {
@@ -1347,6 +1351,12 @@ a {
 .reviews__date {
   color: #46596a;
   font-size: 0.85rem;
+}
+
+.reviews__stars {
+  color: #b45f06;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
 }
 
 .cookie {
@@ -1682,25 +1692,6 @@ a {
   color: #46596a;
 }
 
-.fair__music {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 40px;
-  height: 40px;
-  border: 2px solid #17324a;
-  border-radius: 50%;
-  background: #fff;
-  cursor: pointer;
-}
-.fair__music::before {
-  content: "♪";
-  font-size: 1.2rem;
-}
-.fair__music[aria-pressed=true] {
-  background: #ffd84f;
-}
-
 .fair__scene {
   display: grid;
   gap: 1rem;
@@ -1756,12 +1747,18 @@ a {
 .media__videos li:first-child {
   grid-row: span 2;
 }
+.media__videos li:last-child {
+  grid-column: span 2;
+}
 @media (max-width: 767.98px) {
   .media__videos {
     grid-template-columns: 1fr;
   }
   .media__videos li:first-child {
     grid-row: auto;
+  }
+  .media__videos li:last-child {
+    grid-column: auto;
   }
 }
 
@@ -1975,6 +1972,7 @@ a {
 
 .founder__letter {
   display: grid;
+  align-content: start;
   gap: 1rem;
   line-height: 1.6;
 }
@@ -2037,6 +2035,8 @@ a {
   border: 3px solid transparent;
   border-radius: 50%;
   background: #dbe4ea;
+  color: #17324a;
+  font-weight: 700;
   cursor: pointer;
 }
 .team__avatar[aria-selected=true] {
@@ -2059,20 +2059,82 @@ a {
   }
 }
 
-.wheel__disk {
-  display: grid;
-  place-items: center;
+.wheel__game {
+  position: relative;
   width: 100%;
   max-width: 420px;
-  aspect-ratio: 1;
   margin-inline: auto;
+}
+.wheel__game::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  z-index: 1;
+  border: 16px solid transparent;
+  border-top: 28px solid #17324a;
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.wheel__disk {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
   border: 8px solid #17324a;
   border-radius: 50%;
   background: repeating-conic-gradient(#d92b2b 0deg 36deg, #fff 36deg 72deg);
   transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.wheel__labels li {
+  position: absolute;
+  inset: 0;
+  padding-top: 5%;
+  color: #17324a;
+  font-size: clamp(0.6rem, 2.6vw, 0.8rem);
+  font-weight: 700;
+  text-align: center;
+}
+.wheel__labels li:nth-child(odd) {
+  color: #fff;
+}
+.wheel__labels li:nth-child(1) {
+  transform: rotate(18deg);
+}
+.wheel__labels li:nth-child(2) {
+  transform: rotate(54deg);
+}
+.wheel__labels li:nth-child(3) {
+  transform: rotate(90deg);
+}
+.wheel__labels li:nth-child(4) {
+  transform: rotate(126deg);
+}
+.wheel__labels li:nth-child(5) {
+  transform: rotate(162deg);
+}
+.wheel__labels li:nth-child(6) {
+  transform: rotate(198deg);
+}
+.wheel__labels li:nth-child(7) {
+  transform: rotate(234deg);
+}
+.wheel__labels li:nth-child(8) {
+  transform: rotate(270deg);
+}
+.wheel__labels li:nth-child(9) {
+  transform: rotate(306deg);
+}
+.wheel__labels li:nth-child(10) {
+  transform: rotate(342deg);
+}
+
 .wheel__spin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 96px;
   height: 96px;
   border: 4px solid #17324a;
@@ -2236,6 +2298,7 @@ a {
 
 .tender__compare {
   display: grid;
+  align-items: start;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }

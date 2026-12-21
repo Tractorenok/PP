@@ -36,6 +36,11 @@ export function initHeader() {
     submenuButton.setAttribute('aria-expanded', false);
   }
 
+  // после перехода по ссылке меню закрывается
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
   // закрытие по Esc
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {

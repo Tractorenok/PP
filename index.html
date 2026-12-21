@@ -35,24 +35,24 @@
           <li class="menu__item">
             <button class="menu__link" type="button" data-submenu-toggle aria-expanded="false" aria-controls="submenu-services">Услуги</button>
             <ul class="submenu" id="submenu-services">
-              <li><a class="submenu__link" href="#">IT-решения</a></li>
-              <li><a class="submenu__link" href="#">Продвижение</a></li>
-              <li><a class="submenu__link" href="#">Маркетинг</a></li>
-              <li><a class="submenu__link" href="#">Автоматизация</a></li>
-              <li><a class="submenu__link" href="#">Поддержка</a></li>
+              <li><a class="submenu__link" href="#services">IT-решения</a></li>
+              <li><a class="submenu__link" href="#services">Продвижение</a></li>
+              <li><a class="submenu__link" href="#services">Маркетинг</a></li>
+              <li><a class="submenu__link" href="#services">Автоматизация</a></li>
+              <li><a class="submenu__link" href="#services">Поддержка</a></li>
             </ul>
           </li>
           <li class="menu__item">
-            <a class="menu__link" href="#">SEO-аудит <span class="menu__badge">бейдж</span></a>
+            <a class="menu__link" href="#final">SEO-аудит</a>
           </li>
-          <li class="menu__item"><a class="menu__link" href="#">Кейсы</a></li>
-          <li class="menu__item"><a class="menu__link" href="#">Новости IT</a></li>
-          <li class="menu__item"><a class="menu__link" href="#">О нас</a></li>
-          <li class="menu__item"><a class="menu__link" href="#">Контакты</a></li>
+          <li class="menu__item"><a class="menu__link" href="#cases">Кейсы</a></li>
+          <li class="menu__item"><a class="menu__link" href="#article">Новости IT</a></li>
+          <li class="menu__item"><a class="menu__link" href="#team">О нас</a></li>
+          <li class="menu__item"><a class="menu__link" href="#contacts">Контакты</a></li>
         </ul>
       </nav>
 
-      <button class="header__city" type="button" data-modal="modal-city">Москва</button>
+      <button class="header__city" type="button" data-city data-modal="modal-city">Москва</button>
       <a class="header__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
       <button class="button button--header" type="button" data-modal="modal-callback">Заказать звонок</button>
     </div>
@@ -100,7 +100,7 @@
     </section>
 
     <!-- Услуги -->
-    <section class="services section">
+    <section class="services section" id="services">
       <div class="container">
         <h2 class="section__title">Услуги рекламного агентства в Москве</h2>
         <p class="section__subtitle">Разработка сайтов, продвижение, реклама и маркетинг. Выберите, чего не хватает вашему бизнесу.</p>
@@ -223,7 +223,7 @@
       </div>
     </section>
     <!-- Проекты -->
-    <section class="cases section">
+    <section class="cases section" id="cases">
       <div class="container">
         <h2 class="section__title">Наши проекты: от рекламы электромобиля до онлайн-сервисов</h2>
         <p class="section__subtitle">Чем необычнее задача, тем интереснее работать.</p>
@@ -324,7 +324,7 @@
       </div>
     </section>
     <!-- Калькулятор -->
-    <section class="calc section">
+    <section class="calc section" id="calc">
       <div class="container">
         <h2 class="section__title">Сколько стоят сайт и продвижение</h2>
         <p class="section__subtitle">Три шага, и вы знаете примерную цену. Телефон для этого не нужен.</p>
@@ -366,6 +366,7 @@
             </div>
             <label class="calc__label" for="calc-niche-other">Нет в списке? Напишите</label>
             <input class="field" type="text" id="calc-niche-other" name="niche_other" placeholder="Например, аренда спецтехники">
+            <p class="field-error" role="alert" data-calc-error></p>
             <button class="button" type="button" data-calc-next>Дальше</button>
           </fieldset>
 
@@ -408,8 +409,9 @@
               <label><input type="radio" name="crm" value="improve"> Улучшить</label>
               <label><input type="radio" name="crm" value="new"> Сделать</label>
             </fieldset>
-            <p class="calc__hint">Переключите светофор там, где нужна помощь.</p>
+            <p class="calc__hint">Отметьте, где нужна помощь.</p>
             <button class="button" type="button" data-calc-price>Показать цену</button>
+            <button class="button button--outline" type="button" data-calc-back>Назад</button>
           </fieldset>
 
           <!-- Шаг 3 -->
@@ -421,6 +423,7 @@
             <label class="calc__label" for="calc-phone">Телефон</label>
             <input class="field" type="tel" id="calc-phone" name="phone" required>
             <button class="button" type="submit">Получить точную смету</button>
+            <button class="button button--outline" type="button" data-calc-back>Назад</button>
             <p class="calc__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
             <p class="calc__note">Цена предварительная, точную назовём после разговора. Рекламный бюджет оплачивается отдельно.</p>
           </fieldset>
@@ -442,8 +445,6 @@
           <button class="button button--outline" type="button" data-modal="modal-callback">Обсудить проект</button>
 
           <p class="fair__status" aria-live="polite">Жмите быстро до «Как надо!»</p>
-
-          <button class="fair__music" type="button" aria-label="Музыка" aria-pressed="false"></button>
         </div>
 
         <!-- Персонажи и силомер -->
@@ -894,7 +895,7 @@
       </div>
     </section>
     <!-- Команда -->
-    <section class="team section">
+    <section class="team section" id="team">
       <div class="container">
         <h2 class="section__title">Команда рекламного агентства</h2>
 
@@ -909,23 +910,23 @@
 
         <!-- Аватары -->
         <div class="team__avatars" role="tablist" aria-label="Сотрудники">
-            <button class="team__avatar" type="button" role="tab" id="team-tab-1" aria-selected="true" aria-controls="team-panel"><span class="visually-hidden">Владимир Кривов</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-2" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Александр Кривов</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-3" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Екатерина Кривова</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-4" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Василий Шакин</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-5" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Маргарита Тихонова</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-6" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Екатерина Басакина</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-7" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Вероника Бритовская</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-8" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Владислав Иванов</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-9" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Алексей Лялин</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-10" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Артем Крайнов</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-11" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Аркадий Середа</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-12" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Анатолий Волошинский</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-13" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Владислав Аниченков</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-14" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Алина Самарина</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-15" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Анна Гордова</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-16" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Альбина Янгуразова</span></button>
-            <button class="team__avatar" type="button" role="tab" id="team-tab-17" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span class="visually-hidden">Елена Локтионова</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-1" aria-selected="true" aria-controls="team-panel"><span aria-hidden="true">ВК</span><span class="visually-hidden">Владимир Кривов</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-2" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АК</span><span class="visually-hidden">Александр Кривов</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-3" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ЕК</span><span class="visually-hidden">Екатерина Кривова</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-4" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ВШ</span><span class="visually-hidden">Василий Шакин</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-5" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">МТ</span><span class="visually-hidden">Маргарита Тихонова</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-6" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ЕБ</span><span class="visually-hidden">Екатерина Басакина</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-7" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ВБ</span><span class="visually-hidden">Вероника Бритовская</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-8" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ВИ</span><span class="visually-hidden">Владислав Иванов</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-9" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АЛ</span><span class="visually-hidden">Алексей Лялин</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-10" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АК</span><span class="visually-hidden">Артем Крайнов</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-11" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АС</span><span class="visually-hidden">Аркадий Середа</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-12" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АВ</span><span class="visually-hidden">Анатолий Волошинский</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-13" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ВА</span><span class="visually-hidden">Владислав Аниченков</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-14" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АС</span><span class="visually-hidden">Алина Самарина</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-15" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АГ</span><span class="visually-hidden">Анна Гордова</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-16" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">АЯ</span><span class="visually-hidden">Альбина Янгуразова</span></button>
+            <button class="team__avatar" type="button" role="tab" id="team-tab-17" aria-selected="false" aria-controls="team-panel" tabindex="-1"><span aria-hidden="true">ЕЛ</span><span class="visually-hidden">Елена Локтионова</span></button>
         </div>
       </div>
     </section>
@@ -963,7 +964,7 @@
       </div>
     </section>
     <!-- Отзывы -->
-    <section class="reviews section">
+    <section class="reviews section" id="reviews">
       <div class="container">
         <h2 class="section__title">Что говорят клиенты</h2>
         <p class="reviews__rating"><b>4,6</b> из 5 на Яндекс.Картах</p>
@@ -974,19 +975,19 @@
             <p class="reviews__text">Текст отзыва — перенести с оригинала.</p>
             <p class="reviews__author">Клиент 1</p>
             <time class="reviews__date" datetime="2025-09-07">7 сентября 2025</time>
-            <p class="reviews__stars">Оценка 5 из 5</p>
+            <p class="reviews__stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Оценка 5 из 5</span></p>
           </li>
           <li class="reviews__item">
             <p class="reviews__text">Текст отзыва — перенести с оригинала.</p>
             <p class="reviews__author">Клиент 2</p>
             <time class="reviews__date" datetime="2025-02-24">24 февраля 2025</time>
-            <p class="reviews__stars">Оценка 5 из 5</p>
+            <p class="reviews__stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Оценка 5 из 5</span></p>
           </li>
           <li class="reviews__item">
             <p class="reviews__text">Текст отзыва — перенести с оригинала.</p>
             <p class="reviews__author">Клиент 3</p>
             <time class="reviews__date" datetime="2024-12-15">15 декабря 2024</time>
-            <p class="reviews__stars">Оценка 5 из 5</p>
+            <p class="reviews__stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">Оценка 5 из 5</span></p>
           </li>
         </ul>
       </div>
@@ -994,7 +995,21 @@
     <!-- Колесо скидок -->
     <section class="wheel section">
       <div class="wheel__inner container">
-        <div class="wheel__disk">
+        <div class="wheel__game">
+          <div class="wheel__disk">
+            <ol class="wheel__labels" aria-hidden="true">
+              <li>Сайт</li>
+              <li>SEO-аудит</li>
+              <li>Месяц SEO</li>
+              <li>Скидка 55%</li>
+              <li>10 часов</li>
+              <li>Штурм</li>
+              <li>Консультация</li>
+              <li>SEO-аудит</li>
+              <li>Скидка 55%</li>
+              <li>Штурм</li>
+            </ol>
+          </div>
           <button class="wheel__spin" type="button">Крутить</button>
         </div>
 
@@ -1015,11 +1030,11 @@
             <input class="field" type="text" id="wheel-site" name="site" placeholder="mysite.ru" inputmode="url">
             <label class="wheel__label" for="wheel-phone">Телефон</label>
             <input class="field" type="tel" id="wheel-phone" name="phone" required>
-            <button class="button" type="submit">Крутить колесо</button>
+            <button class="button" type="submit">Получить приз</button>
             <p class="wheel__consent">Заполняя любую форму на сайте, я соглашаюсь с <a href="#">политикой конфиденциальности</a> и <a href="#">обработкой персональных данных</a>.</p>
           </form>
 
-          <p class="wheel__result" hidden>Мы перезвоним вам и расскажем, как его получить.</p>
+          <p class="wheel__result" role="status" hidden>Мы перезвоним вам и расскажем, как его получить.</p>
 
           <!-- Призы -->
           <details class="wheel__prizes">
@@ -1116,7 +1131,7 @@
       </div>
     </section>
     <!-- SEO-статья -->
-    <section class="article section">
+    <section class="article section" id="article">
       <div class="container">
         <h2 class="section__title">Рекламное агентство РостСайт в Москве: почему из тысячи предложений заказ выгоднее доверить нам</h2>
 
@@ -1163,7 +1178,7 @@
       </div>
     </section>
     <!-- Финальная форма -->
-    <section class="final section">
+    <section class="final section" id="final">
       <div class="container">
         <h2 class="section__title">Закажите рекламу и продвижение бизнеса</h2>
         <p class="final__text">Расскажите, что вы продаёте, а мы предложим, где искать покупателей.</p>
@@ -1206,7 +1221,7 @@
   </main>
 
   <!-- Подвал -->
-  <footer class="footer">
+  <footer class="footer" id="contacts">
     <div class="container">
       <address class="footer__contacts">
         <p><b>Адрес офиса:</b> адрес — перенести с оригинала</p>
@@ -1253,19 +1268,19 @@
         <div class="footer__column">
           <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-4" data-footer-toggle>Компания</button></h2>
           <ul class="footer__list" id="footer-list-4">
-            <li><a href="#">Услуги</a></li>
-            <li><a href="#">О нас</a></li>
-            <li><a href="#">Кейсы</a></li>
-            <li><a href="#">Контакты</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#team">О нас</a></li>
+            <li><a href="#cases">Кейсы</a></li>
+            <li><a href="#contacts">Контакты</a></li>
             <li><a href="#">Вакансии</a></li>
           </ul>
         </div>
         <div class="footer__column">
           <h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="footer-list-5" data-footer-toggle>Полезное</button></h2>
           <ul class="footer__list" id="footer-list-5">
-            <li><a href="#">Цены</a></li>
-            <li><a href="#">Отзывы</a></li>
-            <li><a href="#">Новости IT</a></li>
+            <li><a href="#calc">Цены</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#article">Новости IT</a></li>
             <li><a href="#">Инструменты</a></li>
           </ul>
         </div>

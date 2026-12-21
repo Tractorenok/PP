@@ -68,27 +68,6 @@
   color: $c-muted;
 }
 
-.fair__music {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 40px;
-  height: 40px;
-  border: 2px solid $c-ink;
-  border-radius: 50%;
-  background: $c-white;
-  cursor: pointer;
-
-  &::before {
-    content: "♪";
-    font-size: 1.2rem;
-  }
-
-  &[aria-pressed="true"] {
-    background: #ffd84f;
-  }
-}
-
 .fair__scene {
   display: grid;
   gap: 1rem;

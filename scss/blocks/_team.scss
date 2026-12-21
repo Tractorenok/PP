@@ -37,6 +37,8 @@
   border: 3px solid transparent;
   border-radius: 50%;
   background: #dbe4ea;
+  color: $c-ink;
+  font-weight: 700;
   cursor: pointer;
 
   &[aria-selected="true"] {

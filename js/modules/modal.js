@@ -24,4 +24,14 @@ export function initModals() {
       }
     });
   });
+
+  // выбор города: пишем название в шапку и закрываем окно
+  const cityButton = document.querySelector('[data-city]');
+
+  document.querySelectorAll('.modal__city').forEach((button) => {
+    button.addEventListener('click', () => {
+      cityButton.textContent = button.textContent;
+      button.closest('dialog').close();
+    });
+  });
 }

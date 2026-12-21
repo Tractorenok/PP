@@ -17,21 +17,63 @@
   }
 }
 
-// колесо из 10 секторов
-.wheel__disk {
-  display: grid;
-  place-items: center;
+.wheel__game {
+  position: relative;
   width: 100%;
   max-width: 420px;
-  aspect-ratio: 1;
   margin-inline: auto;
+
+  // стрелка
+  &::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    z-index: 1;
+    border: 16px solid transparent;
+    border-top: 28px solid $c-ink;
+    border-bottom: 0;
+    transform: translateX(-50%);
+  }
+}
+
+// колесо из 10 секторов
+.wheel__disk {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
   border: 8px solid $c-ink;
   border-radius: 50%;
   background: repeating-conic-gradient($c-red 0deg 36deg, $c-white 36deg 72deg);
   transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+// подписи призов: каждая повёрнута на свой сектор
+.wheel__labels li {
+  position: absolute;
+  inset: 0;
+  padding-top: 5%;
+  color: $c-ink;
+  font-size: clamp(0.6rem, 2.6vw, 0.8rem);
+  font-weight: 700;
+  text-align: center;
+
+  &:nth-child(odd) {
+    color: $c-white;
+  }
+
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      transform: rotate(($i - 1) * 36deg + 18deg);
+    }
+  }
+}
+
 .wheel__spin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   width: 96px;
   height: 96px;
   border: 4px solid $c-ink;

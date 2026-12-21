@@ -29,11 +29,19 @@
     grid-row: span 2;
   }
 
+  li:last-child {
+    grid-column: span 2;
+  }
+
   @include media-down(md) {
     grid-template-columns: 1fr;
 
     li:first-child {
       grid-row: auto;
+    }
+
+    li:last-child {
+      grid-column: auto;
     }
   }
 }

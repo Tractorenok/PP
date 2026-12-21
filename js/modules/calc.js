@@ -30,8 +30,27 @@ export function initCalc() {
     });
   }
 
+  const error = form.querySelector('[data-calc-error]');
+
   form.querySelector('[data-calc-next]').addEventListener('click', () => {
+    const niche = form.querySelector('input[name="niche"]:checked');
+    const other = form.querySelector('#calc-niche-other').value.trim();
+
+    // без выбора дальше не пускаем
+    if (!niche && other === '') {
+      error.textContent = 'Выберите вариант или напишите свой';
+      return;
+    }
+
+    error.textContent = '';
     showStep(1);
+  });
+
+  // кнопки "Назад" есть на втором и третьем шаге
+  form.querySelectorAll('[data-calc-back]').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      showStep(index);
+    });
   });
 
   form.querySelector('[data-calc-price]').addEventListener('click', () => {

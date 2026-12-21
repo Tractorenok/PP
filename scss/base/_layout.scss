@@ -49,3 +49,9 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+// чтобы липкая шапка не закрывала начало секции
+.section,
+.footer {
+  scroll-margin-top: 60px;
+}

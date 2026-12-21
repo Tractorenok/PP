@@ -77,27 +77,12 @@ foreach ($labels as $key => $label) {
     }
 }
 
-// настройки (токен Telegram) лежат в config.php, его нет в git
-$config = [];
-if (file_exists(__DIR__ . '/config.php')) {
-    $config = require __DIR__ . '/config.php';
-}
-
-if (!empty($config['telegram_token'])) {
-    // отправка в Telegram-бота
-    $url = 'https://api.telegram.org/bot' . $config['telegram_token'] . '/sendMessage?' . http_build_query([
-        'chat_id' => $config['telegram_chat_id'],
-        'text' => $text,
-    ]);
-    $sent = @file_get_contents($url) !== false;
-} else {
-    // настроек нет (например, локально): сохраняем заявку в файл
-    $sent = file_put_contents(__DIR__ . '/leads.txt', date('Y-m-d H:i') . "\n" . $text . "\n", FILE_APPEND) !== false;
-}
+// сохраняем заявку в файл (его нет в git)
+$sent = file_put_contents(__DIR__ . '/leads.txt', date('Y-m-d H:i') . "\n" . $text . "\n", FILE_APPEND) !== false;
 
 if (!$sent) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'Не удалось отправить'], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['ok' => false, 'error' => 'Не удалось сохранить заявку'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
