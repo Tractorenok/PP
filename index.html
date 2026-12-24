@@ -93,11 +93,11 @@
           <p class="hero__hint">Рекламы нет, покупателей тоже. Включите каналы</p>
           <!-- Кнопки каналов -->
           <ul class="hero__channels">
-            <li><button class="button button--channel" type="button" aria-pressed="false">Сайт</button></li>
-            <li><button class="button button--channel" type="button" aria-pressed="false">SEO</button></li>
-            <li><button class="button button--channel" type="button" aria-pressed="false">Реклама</button></li>
-            <li><button class="button button--channel" type="button" aria-pressed="false">Соцсети</button></li>
-            <li><button class="button button--channel" type="button" aria-pressed="false">СМИ</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#globe"></use></svg>Сайт</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#search"></use></svg>SEO</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#megaphone"></use></svg>Реклама</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg>Соцсети</button></li>
+            <li><button class="button button--channel" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#tv"></use></svg>СМИ</button></li>
           </ul>
         </div>
       </div>
@@ -113,26 +113,32 @@
           <!-- Вкладки -->
           <div class="tabs__list" role="tablist" aria-label="Направления услуг">
             <button class="tabs__tab" type="button" role="tab" id="tab-it" aria-selected="true" aria-controls="panel-it">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#laptop"></use></svg>
               <span class="tabs__tab-title">IT-решения</span>
               <span class="tabs__tab-sub">Разработка</span>
             </button>
             <button class="tabs__tab" type="button" role="tab" id="tab-promo" aria-selected="false" aria-controls="panel-promo" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#chart"></use></svg>
               <span class="tabs__tab-title">Продвижение</span>
               <span class="tabs__tab-sub">Трафик и видимость</span>
             </button>
             <button class="tabs__tab" type="button" role="tab" id="tab-marketing" aria-selected="false" aria-controls="panel-marketing" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#bulb"></use></svg>
               <span class="tabs__tab-title">Маркетинг</span>
               <span class="tabs__tab-sub">Стратегия и упаковка</span>
             </button>
             <button class="tabs__tab" type="button" role="tab" id="tab-automation" aria-selected="false" aria-controls="panel-automation" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#gear"></use></svg>
               <span class="tabs__tab-title">Автоматизация</span>
               <span class="tabs__tab-sub">Процессы и продажи</span>
             </button>
             <button class="tabs__tab" type="button" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#headset"></use></svg>
               <span class="tabs__tab-title">Поддержка</span>
               <span class="tabs__tab-sub">Сопровождение и безопасность</span>
             </button>
             <button class="tabs__tab" type="button" role="tab" id="tab-knowledge" aria-selected="false" aria-controls="panel-knowledge" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="img/icons.svg#book"></use></svg>
               <span class="tabs__tab-title">База знаний</span>
               <span class="tabs__tab-sub">Блог о маркетинге</span>
             </button>
@@ -297,26 +303,32 @@
 
         <ol class="process__steps">
           <li class="process__step">
+            <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#phone"></use></svg></span>
             <h3 class="process__step-title">Заявка</h3>
             <p class="process__step-text">Обсудим задачу и выберем время.</p>
           </li>
           <li class="process__step">
+            <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#bulb"></use></svg></span>
             <h3 class="process__step-title">Мозговой штурм</h3>
             <p class="process__step-text">За 3 часа всей командой найдём решения.</p>
           </li>
           <li class="process__step">
+            <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#brush"></use></svg></span>
             <h3 class="process__step-title">Сайт и брендинг</h3>
             <p class="process__step-text">Готовим место, куда придут клиенты.</p>
           </li>
           <li class="process__step">
+            <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#chart"></use></svg></span>
             <h3 class="process__step-title">Продвижение</h3>
             <p class="process__step-text">SEO, реклама и соцсети ведут покупателей.</p>
           </li>
           <li class="process__step">
+            <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#news"></use></svg></span>
             <h3 class="process__step-title">СМИ</h3>
             <p class="process__step-text">Статьи, публикации и GEO для нейросетей.</p>
           </li>
           <li class="process__step">
+            <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#gear"></use></svg></span>
             <h3 class="process__step-title">Автоматизация</h3>
             <p class="process__step-text">CRM и чат-боты не теряют заявки.</p>
           </li>
@@ -351,22 +363,22 @@
           <fieldset class="calc__step">
             <legend class="calc__question">Чем вы занимаетесь?</legend>
             <div class="calc__options">
-              <label class="calc__option"><input type="radio" name="niche" value="Благотворительность"> Благотворительность</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Еда и напитки"> Еда и напитки</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Автосервис"> Автосервис</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Красота"> Красота</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Развлечения"> Развлечения</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Медицина"> Медицина</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Интернет-магазины"> Интернет-магазины</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Услуги"> Услуги</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Туризм"> Туризм</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Спецмагазины"> Спецмагазины</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Продукты"> Продукты</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Спорт"> Спорт</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Образование"> Образование</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Ремонт"> Ремонт</label>
-              <label class="calc__option"><input type="radio" name="niche" value="B2B-услуги"> B2B-услуги</label>
-              <label class="calc__option"><input type="radio" name="niche" value="Производство"> Производство</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Благотворительность"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg> Благотворительность</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Еда и напитки"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#food"></use></svg> Еда и напитки</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Автосервис"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#car"></use></svg> Автосервис</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Красота"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#scissors"></use></svg> Красота</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Развлечения"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#smile"></use></svg> Развлечения</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Медицина"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#medical"></use></svg> Медицина</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Интернет-магазины"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#cart"></use></svg> Интернет-магазины</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Услуги"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#check"></use></svg> Услуги</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Туризм"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#plane"></use></svg> Туризм</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Спецмагазины"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#shop"></use></svg> Спецмагазины</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Продукты"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#apple"></use></svg> Продукты</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Спорт"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#sport"></use></svg> Спорт</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Образование"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#book"></use></svg> Образование</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Ремонт"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#hammer"></use></svg> Ремонт</label>
+              <label class="calc__option"><input type="radio" name="niche" value="B2B-услуги"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#case"></use></svg> B2B-услуги</label>
+              <label class="calc__option"><input type="radio" name="niche" value="Производство"> <svg class="icon" aria-hidden="true"><use href="img/icons.svg#factory"></use></svg> Производство</label>
             </div>
             <label class="calc__label" for="calc-niche-other">Нет в списке? Напишите</label>
             <input class="field" type="text" id="calc-niche-other" name="niche_other" placeholder="Например, аренда спецтехники">
@@ -858,12 +870,12 @@
           <p class="channel-game__question" aria-live="polite"></p>
 
           <ul class="channel-game__answers">
-            <li><button class="channel-game__answer" type="button">SEO</button></li>
-            <li><button class="channel-game__answer" type="button">Контекст</button></li>
-            <li><button class="channel-game__answer" type="button">Карты</button></li>
-            <li><button class="channel-game__answer" type="button">Соцсети</button></li>
-            <li><button class="channel-game__answer" type="button">СМИ</button></li>
-            <li><button class="channel-game__answer" type="button">Новый сайт</button></li>
+            <li><button class="channel-game__answer" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#search"></use></svg>SEO</button></li>
+            <li><button class="channel-game__answer" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#megaphone"></use></svg>Контекст</button></li>
+            <li><button class="channel-game__answer" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#pin"></use></svg>Карты</button></li>
+            <li><button class="channel-game__answer" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#heart"></use></svg>Соцсети</button></li>
+            <li><button class="channel-game__answer" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#tv"></use></svg>СМИ</button></li>
+            <li><button class="channel-game__answer" type="button"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#globe"></use></svg>Новый сайт</button></li>
           </ul>
         </div>
 

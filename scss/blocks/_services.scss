@@ -31,6 +31,12 @@
   text-align: left;
   cursor: pointer;
 
+  .icon {
+    width: 32px;
+    height: 32px;
+    color: $c-red;
+  }
+
   @include media-down(md) {
     flex: 0 0 70%;
     scroll-snap-align: start;

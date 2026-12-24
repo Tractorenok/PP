@@ -41,7 +41,9 @@
 
 // объёмная кнопка каналов
 .button--channel {
+  gap: 0.5rem;
   min-height: 56px;
+  padding-inline: 1rem;
   border: 2px solid $c-ink;
   border-radius: 9.6px;
   background: $c-white;

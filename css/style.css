@@ -186,7 +186,9 @@ a {
 }
 
 .button--channel {
+  gap: 0.5rem;
   min-height: 56px;
+  padding-inline: 1rem;
   border: 2px solid #17324a;
   border-radius: 9.6px;
   background: #fff;
@@ -228,6 +230,17 @@ a {
 .form-status {
   grid-column: 1 / -1;
   font-weight: 700;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .modal {
@@ -812,6 +825,11 @@ a {
   text-align: left;
   cursor: pointer;
 }
+.tabs__tab .icon {
+  width: 32px;
+  height: 32px;
+  color: #d92b2b;
+}
 @media (max-width: 767.98px) {
   .tabs__tab {
     flex: 0 0 70%;
@@ -902,7 +920,6 @@ a {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 1rem;
-  counter-reset: step;
 }
 @media (max-width: 1199.98px) {
   .process__steps {
@@ -919,19 +936,17 @@ a {
   padding: 1.25rem;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.1);
-  counter-increment: step;
 }
-.process__step::before {
-  content: counter(step);
+
+.process__icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   margin-bottom: 0.75rem;
   border-radius: 50%;
   background: #ffd84f;
   color: #17324a;
-  font-weight: 700;
 }
 
 .process__step-title {
@@ -1600,6 +1615,9 @@ a {
 .calc__option input {
   accent-color: #d92b2b;
 }
+.calc__option .icon {
+  color: #d92b2b;
+}
 
 .calc__label {
   font-weight: 700;
@@ -1932,6 +1950,10 @@ a {
 }
 
 .channel-game__answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   width: 100%;
   min-height: 56px;
   border: 2px solid #17324a;
